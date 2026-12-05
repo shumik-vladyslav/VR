@@ -2,20 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://buqynjpq6g3cf"
-path.s3tc="res://.godot/imported/aghora_Image_0.jpg-fb1e1b9518dc7161ebea0938615326ae.s3tc.ctex"
+uid="uid://cv15jfj0p74gr"
+path.s3tc="res://.godot/imported/brahma_low_low_Material.png-f02d42606414f8637ac47466ce190075.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "de09f42ef8956e4f9d441dfdead19038"
+"md5": "635bb809081c4f87e8d5e5c6c00d7463"
 }
 
 [deps]
 
-source_file="res://models/gods/mandala24_3d/aghora_Image_0.jpg"
-dest_files=["res://.godot/imported/aghora_Image_0.jpg-fb1e1b9518dc7161ebea0938615326ae.s3tc.ctex"]
+source_file="res://models/gods/mandala24_3d/brahma_low_low_Material.png"
+dest_files=["res://.godot/imported/brahma_low_low_Material.png-f02d42606414f8637ac47466ce190075.s3tc.ctex"]
 
 [params]
 
@@ -23,7 +23,7 @@ compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=1
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1
@@ -35,4 +35,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0

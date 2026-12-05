@@ -9,9 +9,10 @@ extends Node3D
 ## Пробел — взлететь над мандалой / приземлиться (в полёте W/S несут туда, куда смотришь, и быстрее),
 ## 1 — у южных ворот, 2 — перед Даттой, 3 — над мандалой, L — подписи, R — проявить заново,
 ## F — фигуры поворачиваются к вам / стоят неподвижно, каждая смотрит в свою сторону света (так по умолчанию),
-## Esc — меню (мышь освобождается; щелчок в окне — снова смотреть мышью).
+## Esc — меню (mandala24_menu.gd): вид фигур (цвет или золото), подсказки, настройки; мышь освобождается.
 
 const Kit := preload("res://src/mandala24_3d/deity_kit.gd")
+const Mandala24Menu := preload("res://src/mandala24_3d/mandala24_menu.gd")
 const GLOW_SHADER := preload("res://src/practice/figure_glow.gdshader")
 const FLASH_SHADER := preload("res://src/mandala24_3d/appear_flash.gdshader")
 const SPLASH_SHADER := preload("res://src/mandala24_3d/splash_bg.gdshader")
@@ -99,7 +100,7 @@ const TURN_SPEED := 1.5
 
 @onready var _camera: Camera3D = $Camera
 @onready var _floor: MeshInstance3D = $Floor
-@onready var _menu = $Menu
+var _menu  # меню по Esc (mandala24_menu.gd); общее меню $Menu в этой сцене не открывается, как и в «Теургии 1»
 @onready var _loading: Label = $Loading/Label
 
 var _figures: Array[Node3D] = []
@@ -123,6 +124,7 @@ var _build_next := 0             # какую фигуру собирать сл
 var _warm_left: Array[int] = []  # сколько кадров ещё показывать фигуру за заставкой
 var _counter := {}               # сколько фигур каждого круга уже собрано (для очереди появления)
 var _splash_mat: ShaderMaterial
+var _gold_warm: MeshInstance3D = null  # кубик с золотым материалом за заставкой: шейдер золота собирается заранее
 var _prewarm := 0             # сколько кадров ещё показывать фигуры за заставкой
 var _splash: Control = null   # заставка загрузки: фон и вращающийся Ом
 var _splash_om: TextureRect
@@ -152,6 +154,7 @@ var _prof_last := 0
 
 func _ready() -> void:
 	_floor.scale = Vector3(FLOOR_SCALE, 1.0, FLOOR_SCALE)
+	_setup_menu()
 	var pose := int(OS.get_environment("M24_VIEW")) if OS.has_environment("M24_VIEW") else 1
 	_go_to(pose - 1)
 	# M24_POSE="x,y,z,поворот°,наклон°" — любая точка для кадра
@@ -239,6 +242,7 @@ func _update_splash(delta: float) -> void:
 		if k >= 1.0:
 			_splash.queue_free()
 			_splash = null
+			_menu.show_hint()
 
 ## Модели грузятся в фоне все разом (по одной выходит в разы дольше, а подвисания те же: их дают сами тяжёлые модели,
 ## когда Godot передаёт их текстуры и меши в видеокарту в главном потоке)
@@ -304,6 +308,8 @@ func _build_figure(i: int) -> void:
 	else:
 		var b := Kit.bounds(model)
 		var s := h / maxf(b.size.y, 0.001)
+		if _menu.is_gold(Kit.model_id(id)):
+			Kit.set_gold(model, true)
 		model.transform = Transform3D(Basis.IDENTITY.scaled(Vector3.ONE * s),
 			Vector3(-b.get_center().x * s, -b.position.y * s, -b.get_center().z * s))
 	var f := Node3D.new()
@@ -380,16 +386,54 @@ func _go_to(i: int) -> void:
 	_pitch_target = 999.0
 	_apply_camera()
 
+func _open_menu() -> void:
+	_menu.open(_labels_on, _face_viewer)
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+
+func _close_menu() -> void:
+	_menu.close()
+	if not _test_run and not _profile:
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+## Меню: фигуры за этой моделью (Брахма в круге и в зените) — золотые или цветные
+func _setup_menu() -> void:
+	_menu = Mandala24Menu.new()
+	_menu.save_enabled = not _test_run
+	add_child(_menu)
+	var figures := []
+	var seen := {}
+	for d in DEITIES:
+		var mid := Kit.model_id(d[0])
+		if Kit.has_model(d[0]) and not seen.has(mid):
+			seen[mid] = true
+			figures.append([mid, d[1]])
+	_menu.setup(figures, mouse_sensitivity)
+	_menu.close_pressed.connect(_close_menu)
+	_menu.gold_changed.connect(func(mid: String, gold: bool) -> void:
+		for i in _figures.size():
+			if Kit.model_id(DEITIES[i][0]) == mid and not _is_picture[i]:
+				Kit.set_gold(_figures[i], gold))
+	_menu.labels_changed.connect(func(on: bool) -> void: _labels_on = on)
+	_menu.face_viewer_changed.connect(func(on: bool) -> void: _face_viewer = on)
+	_menu.sensitivity_changed.connect(func(v: float) -> void: mouse_sensitivity = v)
+	# для проверки: M24_GOLD="vishnu,brahma" — эти фигуры золотые, M24_MENU=1 — сразу открыть меню
+	for mid in OS.get_environment("M24_GOLD").split(",", false):
+		_menu.force_gold(mid, true)
+	if OS.has_environment("M24_MENU"):
+		_open_menu.call_deferred()
+
 func _looking() -> bool:
-	return not _test_run and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED and not _menu.IsOpened
+	return not _test_run and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED and not _menu.is_open()
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
-		_menu.ToggleMenu()
-		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if _menu.IsOpened or _test_run else Input.MOUSE_MODE_CAPTURED
+		if _menu.is_open():
+			_close_menu()
+		else:
+			_open_menu()
 		get_viewport().set_input_as_handled()
 		return
-	if _menu.IsOpened:
+	if _menu.is_open():
 		return
 	# меню закрыли его кнопкой — щелчок в окне снова захватывает мышь
 	if event is InputEventMouseButton and event.pressed and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED and not _test_run:
@@ -465,6 +509,16 @@ func _process(delta: float) -> void:
 ## За заставкой: все фигуры, сияния, вспышки и подписи — прямо перед камерой, через кадр то прозрачные, то нет,
 ## чтобы Godot заранее собрал все их шейдеры и потом при появлении ничего не дорисовывалось кусками
 func _show_for_prewarm() -> void:
+	if _gold_warm == null:
+		_gold_warm = MeshInstance3D.new()
+		var box := BoxMesh.new()
+		box.size = Vector3.ONE * 0.05
+		_gold_warm.mesh = box
+		var wm := ShaderMaterial.new()
+		wm.shader = Kit.GOLD_SHADER
+		_gold_warm.material_override = wm
+		_camera.add_child(_gold_warm)
+		_gold_warm.position = Vector3(0, 0, -1.0)
 	var b := _camera.global_transform.basis
 	var half := _frames % 2 == 0
 	for i in _figures.size():
@@ -490,7 +544,7 @@ func _show_for_prewarm() -> void:
 		_labels[i].global_position = p
 
 func _move(delta: float) -> void:
-	if _menu.IsOpened:
+	if _menu.is_open():
 		return
 	var turn := 0.0
 	if Input.is_physical_key_pressed(KEY_LEFT): turn += 1.0
@@ -543,6 +597,9 @@ func _apply_camera() -> void:
 	_camera.global_transform = Transform3D(Basis.from_euler(Vector3(_pitch, _yaw, 0.0)), _pos)
 
 func _apply(delta := 0.0) -> void:
+	if _gold_warm != null:
+		_gold_warm.queue_free()
+		_gold_warm = null
 	_floor.material_override.set_shader_parameter("reveal", smoothstep(0.0, 1.5, _time if _loaded else 0.0))
 	for i in _figures.size():
 		# фигура проступает внутри вспышки: пока она полупрозрачна, вспышка в полной силе и закрывает её

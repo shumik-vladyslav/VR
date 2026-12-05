@@ -31,6 +31,94 @@ const Transformation := preload("res://src/practice/transformation.gd")
 ## Брахма в зените и Вишну в надире — те же фигуры
 const SAME_AS := {"brahma_zenith": "brahma", "vishnu_nadir": "vishnu"}
 
+## Золотая статуя вместо цвета (переключается в меню сцены): шейдер берёт текстуры обычного материала
+const GOLD_SHADER := preload("res://src/mandala24_3d/gold_statue.gdshader")
+static var _gold_variants := {}          # варианты шейдера: двусторонний и/или с вырезанием (_gold_shader)
+static var _gold_mats := {}              # обычный материал → его золотой вариант (один на всех)
+
+## Какая модель стоит за божеством (Брахма в зените — тот же Брахма)
+static func model_id(id: String) -> String:
+	return SAME_AS.get(id, id)
+
+## Сделать фигуру золотой или вернуть ей цвет
+static func set_gold(root: Node, gold: bool) -> void:
+	for c in root.find_children("*", "MeshInstance3D", true, false):
+		var mi := c as MeshInstance3D
+		if mi.mesh == null:
+			continue
+		if not mi.has_meta("colour_mats"):
+			if not gold:
+				continue
+			var own := []
+			for s in mi.get_surface_override_material_count():
+				own.append(mi.get_surface_override_material(s))
+			mi.set_meta("colour_mats", own)
+			mi.set_meta("colour_override", mi.material_override)
+		var own: Array = mi.get_meta("colour_mats")
+		var over: Material = mi.get_meta("colour_override")
+		if gold:
+			if over is BaseMaterial3D:
+				mi.material_override = gold_material(over)
+			for s in own.size():
+				var src: Material = own[s] if own[s] != null else mi.mesh.surface_get_material(s)
+				mi.set_surface_override_material(s, gold_material(src) if src is BaseMaterial3D else own[s])
+		else:
+			mi.material_override = over
+			for s in own.size():
+				mi.set_surface_override_material(s, own[s])
+
+static func gold_material(src: BaseMaterial3D) -> ShaderMaterial:
+	var key: Material = src
+	if _gold_mats.has(key):
+		return _gold_mats[key]
+	var m := ShaderMaterial.new()
+	var clip := src.transparency != BaseMaterial3D.TRANSPARENCY_DISABLED
+	m.shader = _gold_shader(src.cull_mode == BaseMaterial3D.CULL_DISABLED, clip)
+	m.set_shader_parameter("base_color", src.albedo_color.srgb_to_linear())
+	m.set_shader_parameter("has_base", src.albedo_texture != null)
+	if src.albedo_texture != null:
+		m.set_shader_parameter("base_tex", src.albedo_texture)
+	if src.normal_enabled and src.normal_texture != null:
+		m.set_shader_parameter("has_normal", true)
+		m.set_shader_parameter("normal_tex", src.normal_texture)
+		m.set_shader_parameter("normal_depth", src.normal_scale)
+	var ao: Texture2D = null
+	var ch := BaseMaterial3D.TEXTURE_CHANNEL_RED
+	if src is ORMMaterial3D and (src as ORMMaterial3D).orm_texture != null:
+		ao = (src as ORMMaterial3D).orm_texture
+	elif src.ao_enabled and src.ao_texture != null:
+		ao = src.ao_texture
+		ch = src.ao_texture_channel
+	if ao != null:
+		var mask := [Vector4(1, 0, 0, 0), Vector4(0, 1, 0, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 0, 1), Vector4(0.333, 0.333, 0.333, 0)]
+		m.set_shader_parameter("has_ao", true)
+		m.set_shader_parameter("ao_tex", ao)
+		m.set_shader_parameter("ao_channel", mask[clampi(ch, 0, 4)])
+	m.set_shader_parameter("uv1_scale", src.uv1_scale)
+	m.set_shader_parameter("uv1_offset", src.uv1_offset)
+	if src.transparency == BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR:
+		m.set_shader_parameter("alpha_clip", src.alpha_scissor_threshold)
+	elif src.transparency != BaseMaterial3D.TRANSPARENCY_DISABLED:
+		m.set_shader_parameter("alpha_clip", 0.5)
+	_gold_mats[key] = m
+	return m
+
+## Варианты шейдера золота: двусторонний (лепестки, ткань) и с вырезанием по прозрачности (листья, волосы)
+static func _gold_shader(double_sided: bool, clip: bool) -> Shader:
+	if not double_sided and not clip:
+		return GOLD_SHADER
+	var key := "%s%s" % [double_sided, clip]
+	if not _gold_variants.has(key):
+		var code := GOLD_SHADER.code
+		if double_sided:
+			code = code.replace("render_mode cull_back;", "render_mode cull_disabled;")
+		if clip:
+			code = code.replace("\t// ALPHA_CLIP", "\tALPHA = c.a;\n\tALPHA_SCISSOR_THRESHOLD = alpha_clip;\n\t//")
+		var sh := Shader.new()
+		sh.code = code
+		_gold_variants[key] = sh
+	return _gold_variants[key]
+
 static func model_path(id: String) -> String:
 	return KIT_DIR + SAME_AS.get(id, id) + ".glb"
 
