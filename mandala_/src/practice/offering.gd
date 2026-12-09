@@ -42,6 +42,23 @@ const TRAY_ANGLES := [-62.5, -37.5, -12.5, 12.5, 37.5, 62.5]
 ## Сияние святых после подношения (0..1, затухает) — практика добавляет его к сиянию древа
 var glow := 0.0
 
+## Настройки под сцену (задать до setup). По умолчанию — как в «Теургии 1»; в ВР-алтаре (altar.gd) — человеческий масштаб.
+var world_scale := SCALE
+var reach := REACH
+var orbit_radius := ORBIT_RADIUS
+var orbit_front := ORBIT_FRONT
+## во сколько раз уменьшить предметы, которыми описывают круги (ORBIT_SCALE)
+var orbit_scale_mul := 1.0
+## во сколько раз растёт поднос с плодами в полёте
+var fruit_fly_scale := 6.0
+## куда летят лепестки и цветы: если задано — к случайной из этих точек (картинки алтаря), иначе — к Даттатрейе
+var fly_targets: Array[Vector3] = []
+## где встают подносы с плодами: если задано — в этих точках, иначе — дугой вокруг лотоса
+var tray_positions: Array[Vector3] = []
+var tray_radius := 0.7
+var tray_fruit_scale := 1.8
+var tray_count := 130
+
 var _camera: Camera3D
 var _target := Vector3.ZERO
 var _petal_mat: ShaderMaterial
@@ -213,7 +230,7 @@ func _apply_ray_flowers(progress: float, from: Vector3, targets: Array[Vector3])
 		f.visible = appear > 0.01 and k < 1.0
 		f.global_position = pos
 		f.rotation = Vector3(0.6 * sin(progress * 9.0 + i), progress * 4.0 + i, 0.4 * cos(progress * 7.0 + i))
-		f.scale = Vector3.ONE * SCALE * 0.55 * appear * (0.5 + 0.5 * fade)
+		f.scale = Vector3.ONE * world_scale * 0.55 * appear * (0.5 + 0.5 * fade)
 		_set_fade(f, fade)
 
 func _apply_red(show: float, turns: float, toss: float, targets: Array[Vector3]) -> void:
@@ -258,7 +275,7 @@ func _apply_red(show: float, turns: float, toss: float, targets: Array[Vector3])
 		f.top_level = true
 		f.visible = k < 1.0
 		f.global_position = from.lerp(to, e) + Vector3.UP * 1.2 * sin(PI * k)
-		f.scale = Vector3.ONE * lerpf(0.22 * 0.6, SCALE * 0.6, e) * (0.5 + 0.5 * fade)
+		f.scale = Vector3.ONE * lerpf(0.22 * 0.6, world_scale * 0.6, e) * (0.5 + 0.5 * fade)
 		_set_fade(f, fade)
 
 ## Столы и горы плодов видны только на этапе пуджи; предмет из руки возвращается на место
@@ -329,7 +346,7 @@ func interact() -> void:
 
 func _nearest_station() -> Dictionary:
 	var best := {}
-	var best_d := REACH
+	var best_d := reach
 	for st in _stations:
 		if st.get("busy", false) or not (st.node as Node3D).is_visible_in_tree():
 			continue
@@ -359,7 +376,7 @@ func _offer_petals() -> void:
 		p.material_override = (src.material_override as ShaderMaterial).duplicate()
 		get_parent().add_child(p)
 		p.global_transform = src.global_transform
-		var size: float = SCALE * 0.95 * src.scale.x / 0.6
+		var size: float = world_scale * 0.95 * src.scale.x / 0.6
 		_fly(p, size, Vector3(_rng.randf_range(-1.1, 1.1), _rng.randf_range(-0.7, 1.1), _rng.randf_range(-0.4, 0.4)),
 			-_rng.randf_range(0.0, 0.7), _rng.randf_range(1.8, 2.7), 5.0, _rng.randf_range(0.08, 0.2), 0.03)
 
@@ -370,7 +387,7 @@ func _offer_flower() -> void:
 	for i in _hand_flowers.size():
 		var f := _hand_flowers[i]
 		# в полёте цветы крупнее, чем в сосуде
-		var size: float = SCALE * f.scale.x / 0.27
+		var size: float = world_scale * f.scale.x / 0.27
 		f.reparent(get_parent(), true)
 		_fly(f, size, Vector3(_rng.randf_range(-0.8, 0.8), _rng.randf_range(-0.5, 0.7), 0.3),
 			-0.1 * i, _rng.randf_range(2.3, 2.8), 1.2, 0.05, 0.04)
@@ -391,7 +408,7 @@ func _offer_fruit() -> void:
 func _fruit_flight(u: float, tray: Node3D, from: Vector3, s0: float) -> void:
 	var e := u * u * (3.0 - 2.0 * u)
 	var p := from.lerp(_puja_center, e) + Vector3.UP * 1.2 * sin(PI * u)
-	tray.global_transform = Transform3D(Basis().scaled(Vector3.ONE * lerpf(s0, s0 * 6.0, e)), p)
+	tray.global_transform = Transform3D(Basis().scaled(Vector3.ONE * lerpf(s0, s0 * fruit_fly_scale, e)), p)
 
 func _fruit_arrived(tray: Node3D) -> void:
 	_flash(_puja_center, 2.5)
@@ -404,11 +421,16 @@ func _raise_fruit_trays() -> void:
 		for t in _fruit_trays.get_children():
 			_flash((t as Node3D).global_position + Vector3.UP * 0.6, 1.4)
 		return
-	for i in TRAY_ANGLES.size():
-		var a := deg_to_rad(TRAY_ANGLES[i])
-		var tray := PujaItems.make_fruit_tray(_rng, _gold, 0.7, 1.8, 130)
+	var n := tray_positions.size() if not tray_positions.is_empty() else TRAY_ANGLES.size()
+	for i in n:
+		var tray := PujaItems.make_fruit_tray(_rng, _gold, tray_radius, tray_fruit_scale, tray_count)
 		_fruit_trays.add_child(tray)
-		var pos := _lotus_center + Vector3(sin(a), 0.0, cos(a)) * TRAY_RING
+		var pos: Vector3
+		if not tray_positions.is_empty():
+			pos = tray_positions[i]
+		else:
+			var a := deg_to_rad(TRAY_ANGLES[i])
+			pos = _lotus_center + Vector3(sin(a), 0.0, cos(a)) * TRAY_RING
 		tray.global_position = pos
 		tray.rotation.y = _rng.randf() * TAU
 		tray.scale = Vector3.ONE * 0.01
@@ -430,11 +452,11 @@ func _offer_circle() -> void:
 	var to_cam := _camera.global_position - _puja_center
 	to_cam.y = 0.0
 	to_cam = to_cam.normalized()
-	var center := _puja_center + to_cam * ORBIT_FRONT
+	var center := _puja_center + to_cam * orbit_front
 	var right := (-to_cam).cross(Vector3.UP).normalized()   # вправо для практикующего
-	var p0 := center + Vector3.UP * ORBIT_RADIUS              # начало круга — сверху
+	var p0 := center + Vector3.UP * orbit_radius              # начало круга — сверху
 	var s_hand := item.global_transform.basis.get_scale().x
-	var s_orbit: float = ORBIT_SCALE[st.kind]
+	var s_orbit: float = ORBIT_SCALE[st.kind] * orbit_scale_mul
 	var tw := create_tween()
 	tw.tween_method(_circle_go.bind(item, item.global_position, p0, s_hand, s_orbit), 0.0, 1.0, 1.5)
 	tw.tween_callback(_set_drops.bind(item, true))
@@ -453,7 +475,7 @@ func _circle_go(u: float, item: Node3D, from: Vector3, p0: Vector3, s0: float, s
 func _circle_orbit(u: float, item: Node3D, center: Vector3, right: Vector3, s: float) -> void:
 	# сверху → вправо → вниз → влево: по часовой стрелке для практикующего
 	var ang := TAU * ORBIT_TURNS * u
-	var p := center + (Vector3.UP * cos(ang) + right * sin(ang)) * ORBIT_RADIUS
+	var p := center + (Vector3.UP * cos(ang) + right * sin(ang)) * orbit_radius
 	_place(item, p, s)
 	glow = maxf(glow, 0.6 * sin(PI * u))
 
@@ -479,11 +501,17 @@ func _return_home(st: Dictionary) -> void:
 func _fly(node: Node3D, size: float, spread: Vector3, delay: float, dur: float, spin: float, flutter: float, glow_add: float) -> void:
 	node.scale = Vector3.ONE * size
 	_flying.append({
-		"node": node, "size": size, "from": node.global_position, "to": _target + spread,
+		"node": node, "size": size, "from": node.global_position, "to": _fly_to(spread),
 		"t": delay, "dur": dur, "arc": _rng.randf_range(0.8, 1.8),
 		"spin": Vector3(_rng.randf_range(-1, 1), _rng.randf_range(-1, 1), _rng.randf_range(-1, 1)) * spin,
 		"flutter": flutter, "phase": _rng.randf() * TAU, "glow": glow_add,
 	})
+
+func _fly_to(spread: Vector3) -> Vector3:
+	if fly_targets.is_empty():
+		return _target + spread
+	# к одной из картинок, чуть разбросанно по ней
+	return fly_targets[_rng.randi() % fly_targets.size()] + spread * 0.12
 
 func _process(delta: float) -> void:
 	glow = maxf(0.0, glow - delta * 0.35)
@@ -726,7 +754,7 @@ func _make_petal_mesh(length: float, width: float, cup: float, bend: float, flar
 func _add_station(at: Vector3, kind: Kind, hint_text: String, parent: Node3D = null) -> Node3D:
 	var node := Node3D.new()
 	node.position = at
-	node.scale = Vector3.ONE * SCALE
+	node.scale = Vector3.ONE * world_scale
 	(parent if parent else self).add_child(node)
 	_build_table(node)
 	# Тёплый свет над столом — чтобы золото и лепестки сияли (без блика на зеркальном полу — он мигал как битый пиксель)
@@ -739,7 +767,7 @@ func _add_station(at: Vector3, kind: Kind, hint_text: String, parent: Node3D = n
 	node.add_child(lamp)
 	var hint := _label(hint_text, 36)
 	hint.position = Vector3(0, 1.2, 0)
-	hint.scale = Vector3.ONE / SCALE     # подсказка не масштабируется вместе со столом
+	hint.scale = Vector3.ONE / world_scale     # подсказка не масштабируется вместе со столом
 	hint.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	hint.modulate.a = 0.0
 	node.add_child(hint)
@@ -805,7 +833,9 @@ func _lathe(parent: Node3D, profile: Array, mat: Material, segments: int) -> voi
 			var v10 := Vector3(cos(a0) * p1.x, p1.y, sin(a0) * p1.x)
 			var v11 := Vector3(cos(a1) * p1.x, p1.y, sin(a1) * p1.x)
 			# у оси вращения половина треугольников вырождается в линию — их нормали «битые» и мерцают, пропускаем
-			for tri in [[v00, v10, v11], [v00, v11, v01]]:
+			# обход по часовой стрелке снаружи — в Godot это лицевая сторона: тело видно снаружи, нормали наружу
+			# (раньше было наоборот — снаружи виднелась внутренняя стенка, а пологий купол подножия пропадал совсем)
+			for tri in [[v00, v11, v10], [v00, v01, v11]]:
 				if (tri[1] - tri[0]).cross(tri[2] - tri[0]).length_squared() < 1e-12:
 					continue
 				for v in tri:

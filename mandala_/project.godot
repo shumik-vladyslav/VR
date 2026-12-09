@@ -22,6 +22,7 @@ run/main_scene.teurgia1="res://teurgia1.tscn"
 
 SettingsManager="*res://src/SettingsManager.cs"
 AudioManager="*res://src/AudioPlayer.tscn"
+SpaceSky="*res://src/sky/space_sky.gd"
 
 [display]
 

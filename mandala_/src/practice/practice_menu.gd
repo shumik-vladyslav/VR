@@ -345,7 +345,7 @@ func _build_help() -> Control:
 	_subtitles = CheckButton.new()
 	_fullscreen = CheckButton.new()
 	_fullscreen.toggled.connect(_set_fullscreen)
-	for row in [["Скорость практики", _build_speed()], ["Знак Ом", _build_om_choice()], ["Громкость", _volume], ["Чувствительность мыши", _sensitivity], ["Чёткость картинки", _detail], ["Подписи на экране", _subtitles], ["Полный экран", _fullscreen]]:
+	for row in [["Скорость практики", _build_speed()], ["Знак Ом", _build_om_choice()], ["Фон", _build_sky_choice()], ["Громкость", _volume], ["Чувствительность мыши", _sensitivity], ["Чёткость картинки", _detail], ["Подписи на экране", _subtitles], ["Полный экран", _fullscreen]]:
 		settings.add_child(_label(row[0], 19, TEXT))
 		var control: Control = row[1]
 		control.focus_mode = Control.FOCUS_NONE
@@ -354,6 +354,19 @@ func _build_help() -> Control:
 		settings.add_child(control)
 	col.add_child(settings)
 	return col
+
+## Фон космоса — общий для всех сцен (автозагрузка SpaceSky, src/sky/space_sky.gd), запоминается
+func _build_sky_choice() -> Control:
+	var opt := OptionButton.new()
+	var sky := get_node_or_null("/root/SpaceSky")
+	if sky == null:
+		opt.disabled = true
+		return opt
+	for n in sky.preset_names():
+		opt.add_item(n)
+	opt.selected = sky.current
+	opt.item_selected.connect(sky.set_current)
+	return opt
 
 ## Вид знака Ом запоминается
 func _build_om_choice() -> Control:

@@ -394,7 +394,9 @@ static func lathe(parent: Node3D, profile: Array, mat: Material, segments: int) 
 			var v01 := Vector3(cos(a1) * p0.x, p0.y, sin(a1) * p0.x)
 			var v10 := Vector3(cos(a0) * p1.x, p1.y, sin(a0) * p1.x)
 			var v11 := Vector3(cos(a1) * p1.x, p1.y, sin(a1) * p1.x)
-			for tri in [[v00, v10, v11], [v00, v11, v01]]:
+			# обход по часовой стрелке снаружи — в Godot это лицевая сторона: тело видно снаружи, нормали наружу
+			# (раньше было наоборот — снаружи виднелась внутренняя стенка, а пологий купол подножия пропадал совсем)
+			for tri in [[v00, v11, v10], [v00, v01, v11]]:
 				if (tri[1] - tri[0]).cross(tri[2] - tri[0]).length_squared() < 1e-14:
 					continue
 				for v in tri:

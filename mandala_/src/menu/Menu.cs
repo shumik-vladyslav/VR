@@ -13,6 +13,8 @@ public partial class Menu : CanvasLayer
 	private Button _teurgia1NewButton = default!;
 	private Button _mandala24Button = default!;
 	private Button _mandala24_3DButton = default!;
+	private Button _altarButton = default!;
+	private OptionButton _skyOption = default!;
 	private Button _exitButton = default!;
 	private Button _selectAudioButton = default!;
 	private Button _clearPlaylistButton = default!;
@@ -36,6 +38,8 @@ public partial class Menu : CanvasLayer
 	[Export] public bool IsStartMandala24Shown { get; set; }
 	/// Кнопка «24 божества 3Д»: по умолчанию видна везде, в самой 3D-сцене скрыта
 	[Export] public bool IsStartMandala24_3DShown { get; set; } = true;
+	/// Кнопка «ВР алтарь»: по умолчанию видна везде, в самой сцене алтаря скрыта
+	[Export] public bool IsStartAltarShown { get; set; } = true;
 
 	[Signal]
 	public delegate void OpenEventHandler();
@@ -75,6 +79,33 @@ public partial class Menu : CanvasLayer
 		_mandala24_3DButton.Text = "24 божества 3Д";
 		_mandala24_3DButton.Visible = IsStartMandala24_3DShown;
 		_mandala24Button.AddSibling(_mandala24_3DButton);
+		// кнопка ВР-алтаря — тоже копия, под кнопкой 3D-мандалы
+		_altarButton = (Button)_mandala24Button.Duplicate();
+		_altarButton.UniqueNameInOwner = false;
+		_altarButton.Name = "AltarBtn";
+		_altarButton.Text = "ВР алтарь";
+		_altarButton.Visible = IsStartAltarShown;
+		_mandala24_3DButton.AddSibling(_altarButton);
+		// выбор фона космоса (автозагрузка SpaceSky, src/sky/space_sky.gd) — заголовок как у «Практики» и список
+		var skyLabel = (Label)GetNode<Label>("%Panel/Center/Box/VBoxContainer/PracticesLabel").Duplicate();
+		skyLabel.Text = "Фон";
+		_altarButton.AddSibling(skyLabel);
+		_skyOption = new OptionButton();
+		_skyOption.Name = "SkyOption";
+		skyLabel.AddSibling(_skyOption);
+		var spaceSky = GetNodeOrNull("/root/SpaceSky");
+		if (spaceSky != null)
+		{
+			foreach (var name in spaceSky.Call("preset_names").AsStringArray())
+				_skyOption.AddItem(name);
+			_skyOption.Selected = spaceSky.Get("current").AsInt32();
+			_skyOption.ItemSelected += index => spaceSky.Call("set_current", (int)index);
+		}
+		else
+		{
+			skyLabel.Visible = false;
+			_skyOption.Visible = false;
+		}
 		_clearPlaylistButton = GetNode<Button>("%ClearPlaylistBtn");
 		_selectAudioButton = GetNode<Button>("%SelectAudioBtn");
 		_exitButton = GetNode<Button>("%ExitBtn");
@@ -100,6 +131,7 @@ public partial class Menu : CanvasLayer
 		_teurgia1NewButton.Pressed += Teurgia1NewButtonOnPressed;
 		_mandala24Button.Pressed += Mandala24ButtonOnPressed;
 		_mandala24_3DButton.Pressed += Mandala24_3DButtonOnPressed;
+		_altarButton.Pressed += AltarButtonOnPressed;
 		_selectAudioButton.Pressed += SelectAudioButtonOnPressed;
 		_exitButton.Pressed += ()=> GetTree().Quit();
 		_fullScreen.Toggled += FullScreenToggled;
@@ -255,6 +287,12 @@ public partial class Menu : CanvasLayer
 		GetTree().ChangeSceneToFile("res://mandala24_3d.tscn");
 	}
 
+	private void AltarButtonOnPressed()
+	{
+		HideMenu();
+		GetTree().ChangeSceneToFile("res://altar.tscn");
+	}
+
 	public override void _ExitTree()
 	{
 		base._ExitTree();
@@ -263,6 +301,7 @@ public partial class Menu : CanvasLayer
 		_teurgia1NewButton.Pressed -= Teurgia1NewButtonOnPressed;
 		_mandala24Button.Pressed -= Mandala24ButtonOnPressed;
 		_mandala24_3DButton.Pressed -= Mandala24_3DButtonOnPressed;
+		_altarButton.Pressed -= AltarButtonOnPressed;
 		_fullScreen.Toggled -= FullScreenToggled;
 		_fileDialog.FilesSelected -= OnFilesSelected;
 		_selectAudioButton.Pressed -= SelectAudioButtonOnPressed;

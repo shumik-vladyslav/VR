@@ -1,0 +1,83 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://src/altar/altar.gd" id="1_altar"]
+[ext_resource type="PackedScene" path="res://src/menu/menu_layer.tscn" id="2_menu"]
+[ext_resource type="Texture2D" path="res://textures/Nebula 4 4k.hdr" id="3_sky"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_altar"]
+panorama = ExtResource("3_sky")
+energy_multiplier = 1.2
+
+[sub_resource type="Sky" id="Sky_altar"]
+sky_material = SubResource("PanoramaSkyMaterial_altar")
+
+[sub_resource type="Environment" id="Environment_altar"]
+background_mode = 2
+sky = SubResource("Sky_altar")
+ambient_light_source = 2
+ambient_light_color = Color(1, 0.86, 0.72, 1)
+ambient_light_energy = 0.75
+glow_enabled = true
+glow_intensity = 0.5
+glow_bloom = 0.03
+glow_hdr_threshold = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_floor"]
+albedo_color = Color(0.13, 0.05, 0.04, 1)
+metallic = 0.3
+roughness = 0.25
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_floor"]
+top_radius = 7.0
+bottom_radius = 6.6
+height = 0.4
+radial_segments = 128
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rim"]
+albedo_color = Color(0.86, 0.62, 0.24, 1)
+metallic = 0.85
+roughness = 0.3
+emission_enabled = true
+emission = Color(0.35, 0.22, 0.06, 1)
+
+[sub_resource type="TorusMesh" id="TorusMesh_rim"]
+inner_radius = 6.94
+outer_radius = 7.1
+rings = 128
+ring_segments = 12
+
+[node name="Altar" type="Node3D"]
+script = ExtResource("1_altar")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_altar")
+
+[node name="KeyLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.957826, -0.132011, 0.255229, 0, 0.888223, 0.459412, -0.287348, -0.440037, 0.850763, 1.5, 4.5, 5)
+light_color = Color(1, 0.92, 0.82, 1)
+light_energy = 0.9
+shadow_enabled = true
+
+[node name="Floor" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 3.5)
+material_override = SubResource("StandardMaterial3D_floor")
+mesh = SubResource("CylinderMesh_floor")
+
+[node name="Rim" type="MeshInstance3D" parent="Floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+material_override = SubResource("StandardMaterial3D_rim")
+cast_shadow = 0
+mesh = SubResource("TorusMesh_rim")
+
+[node name="Camera" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.987688, -0.156434, 0, 0.156434, 0.987688, 0, 1.6, 4.6)
+current = true
+fov = 70.0
+near = 0.05
+far = 500.0
+
+[node name="Menu" parent="." instance=ExtResource("2_menu")]
+IsStartDattaShown = true
+IsStartTeurgia1Shown = true
+IsStartMandala24Shown = true
+IsStartAltarShown = false
