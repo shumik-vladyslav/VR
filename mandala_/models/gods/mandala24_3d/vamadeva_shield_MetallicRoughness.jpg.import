@@ -1,0 +1,38 @@
+[remap]
+
+importer="texture"
+type="CompressedTexture2D"
+uid="uid://br2d48u2cxp2n"
+path.s3tc="res://.godot/imported/vamadeva_shield_MetallicRoughness.jpg-8aa0658155ba8a2a6d7bfa48caaa319e.s3tc.ctex"
+metadata={
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
+}
+generator_parameters={
+"md5": "3b1479b18ef5133dcc2cb8677634f0a3"
+}
+
+[deps]
+
+source_file="res://models/gods/mandala24_3d/vamadeva_shield_MetallicRoughness.jpg"
+dest_files=["res://.godot/imported/vamadeva_shield_MetallicRoughness.jpg-8aa0658155ba8a2a6d7bfa48caaa319e.s3tc.ctex"]
+
+[params]
+
+compress/mode=2
+compress/high_quality=false
+compress/lossy_quality=0.7
+compress/hdr_compression=1
+compress/normal_map=2
+compress/channel_pack=0
+mipmaps/generate=true
+mipmaps/limit=-1
+roughness/mode=0
+roughness/src_normal=""
+process/fix_alpha_border=true
+process/premult_alpha=false
+process/normal_map_invert_y=false
+process/hdr_as_srgb=false
+process/hdr_clamp_exposure=false
+process/size_limit=0
+detect_3d/compress_to=0
