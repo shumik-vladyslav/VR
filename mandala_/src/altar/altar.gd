@@ -5,7 +5,8 @@ extends Node3D
 ## Каждая рамка — отдельный объект чуть впереди стены, поэтому в VR при движении головы видна глубина.
 ##
 ## Управление (как в мандале 24): мышь — смотреть, WASD — идти, Shift — быстрее, E/Q — выше/ниже,
-## стрелки — повернуться, 1 — перед алтарём, 2 — вплотную, 3 — издали, Esc — меню.
+## стрелки — повернуться, 1 — перед алтарём, 2 — вплотную, 3 — издали, Esc — меню (altar_menu.gd):
+## там плейлист практики по дням недели и список бхаджанов (bhajans.gd); Пробел — пауза, [ ] — записи.
 ## Подношения — как в «Теургии 1» (offering.gd): вдоль прохода к алтарю шесть столов — лепестки, цветы, плоды
 ## (слева), лампада, благовония, вода (справа). Подойти к столу, ЛКМ — взять, ещё раз ЛКМ — поднести:
 ## лепестки и цветы летят к картинкам, плоды встают горками на столе у алтаря, лампадой, благовониями
@@ -14,6 +15,7 @@ extends Node3D
 const DIR := "res://images/altar/"
 const FLAME_SHADER := preload("res://src/practice/flame.gdshader")
 const Offering := preload("res://src/practice/offering.gd")
+const AltarMenu := preload("res://src/altar/altar_menu.gd")
 
 ## Метров на пиксель исходной картинки: рамка (128 px) ≈ 0.55 м
 const MPP := 0.0043
@@ -43,7 +45,7 @@ const POSES := [
 @export var mouse_sensitivity := 0.15
 
 @onready var _camera: Camera3D = $Camera
-@onready var _menu = $Menu
+var _menu: AltarMenu
 @onready var _env: Environment = $WorldEnvironment.environment
 
 var _lamps: Array[OmniLight3D] = []
@@ -66,6 +68,11 @@ var _test_run := OS.has_environment("ALTAR_SHOWN")
 
 func _ready() -> void:
 	_key = $KeyLight
+	_menu = AltarMenu.new()
+	add_child(_menu)
+	_menu.sensitivity_changed.connect(func(v: float) -> void: mouse_sensitivity = v)
+	_menu.close_pressed.connect(_toggle_menu)
+	_menu.setup(mouse_sensitivity)
 	_build()
 	_setup_offering()
 	_offer_frames = OS.get_environment("ALTAR_OFFER").split_floats(",")
@@ -308,16 +315,22 @@ func _go_to(i: int) -> void:
 	_pitch = deg_to_rad(p[2])
 	_apply_camera()
 
+func _toggle_menu() -> void:
+	if _menu.is_open():
+		_menu.close()
+	else:
+		_menu.open()
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if _menu.is_open() or _test_run else Input.MOUSE_MODE_CAPTURED
+
 func _looking() -> bool:
-	return not _test_run and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED and not _menu.IsOpened
+	return not _test_run and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED and not _menu.is_open()
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
-		_menu.ToggleMenu()
-		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if _menu.IsOpened or _test_run else Input.MOUSE_MODE_CAPTURED
+		_toggle_menu()
 		get_viewport().set_input_as_handled()
 		return
-	if _menu.IsOpened:
+	if _menu.is_open():
 		return
 	if event is InputEventMouseButton and event.pressed and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED and not _test_run:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -349,7 +362,7 @@ func _process(delta: float) -> void:
 	_apply_light()
 
 func _move(delta: float) -> void:
-	if _menu.IsOpened:
+	if _menu.is_open():
 		return
 	var turn := 0.0
 	if Input.is_physical_key_pressed(KEY_LEFT): turn += 1.0

@@ -1,7 +1,6 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene load_steps=10 format=3]
 
 [ext_resource type="Script" path="res://src/altar/altar.gd" id="1_altar"]
-[ext_resource type="PackedScene" path="res://src/menu/menu_layer.tscn" id="2_menu"]
 [ext_resource type="Texture2D" path="res://textures/Nebula 4 4k.hdr" id="3_sky"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_altar"]
@@ -75,9 +74,3 @@ current = true
 fov = 70.0
 near = 0.05
 far = 500.0
-
-[node name="Menu" parent="." instance=ExtResource("2_menu")]
-IsStartDattaShown = true
-IsStartTeurgia1Shown = true
-IsStartMandala24Shown = true
-IsStartAltarShown = false
