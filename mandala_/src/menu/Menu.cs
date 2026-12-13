@@ -254,13 +254,13 @@ public partial class Menu : CanvasLayer
 	private void DattaButtonOnPressed()
 	{
 		HideMenu();
-		GetTree().ChangeSceneToFile("res://main.tscn");
+		OpenScene("res://main.tscn");
 	}
 	
 	private void MandalaButtonOnPressed()
 	{
 		HideMenu();
-		GetTree().ChangeSceneToFile("res://mandala5.tscn");
+		OpenScene("res://mandala5.tscn");
 	}
 
 	private void Teurgia1ButtonOnPressed() => OpenTeurgia1(1);
@@ -272,25 +272,37 @@ public partial class Menu : CanvasLayer
 	{
 		HideMenu();
 		GetTree().Root.SetMeta("practice_version", version);
-		GetTree().ChangeSceneToFile("res://teurgia1.tscn");
+		OpenScene("res://teurgia1.tscn");
 	}
 
 	private void Mandala24ButtonOnPressed()
 	{
 		HideMenu();
-		GetTree().ChangeSceneToFile("res://mandala24.tscn");
+		OpenScene("res://mandala24.tscn");
 	}
 
 	private void Mandala24_3DButtonOnPressed()
 	{
 		HideMenu();
-		GetTree().ChangeSceneToFile("res://mandala24_3d.tscn");
+		OpenScene("res://mandala24_3d.tscn");
 	}
 
 	private void AltarButtonOnPressed()
 	{
 		HideMenu();
-		GetTree().ChangeSceneToFile("res://altar.tscn");
+		OpenScene("res://altar.tscn");
+	}
+
+	/// Практики открываются через заставку загрузки (фиолетовый фон и Ом, src/loading/scene_loader.gd):
+	/// узел загрузчика живёт в корне дерева, грузит сцену в фоне и тает, когда она уже на экране
+	private void OpenScene(string path)
+	{
+		var root = GetTree().Root;
+		root.GetNodeOrNull("SceneLoader")?.Free();
+		var loader = (Node)((GDScript)GD.Load("res://src/loading/scene_loader.gd")).New();
+		loader.Name = "SceneLoader";
+		root.AddChild(loader);
+		loader.Call("start", path);
 	}
 
 	public override void _ExitTree()

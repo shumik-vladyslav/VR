@@ -221,6 +221,10 @@ func _make_splash() -> void:
 	_splash_om.offset_right = half
 	_splash_om.offset_bottom = half
 	_splash_om.pivot_offset = Vector2(half, half)
+	# пришли из меню через общую заставку (src/loading/scene_loader.gd) — она такая же: забираем её время лучей, чтобы не было шва
+	var loader := get_tree().root.get_node_or_null("SceneLoader")
+	if loader != null and loader.has_method("take_over"):
+		_splash_t = loader.take_over()
 
 func _update_splash(delta: float) -> void:
 	if _splash == null:
