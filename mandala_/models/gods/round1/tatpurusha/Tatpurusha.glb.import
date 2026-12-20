@@ -37,6 +37,10 @@ _subresources={
 "use_external/enabled": true,
 "use_external/path": "res://models/gods/round1/tatpurusha/Stone 02.003.tres"
 },
+"kamen": {
+"use_external/enabled": true,
+"use_external/path": "res://models/gods/round1/tatpurusha/kamen.tres"
+},
 "material1": {
 "use_external/enabled": true,
 "use_external/path": "res://models/gods/round1/tatpurusha/material1.tres"
