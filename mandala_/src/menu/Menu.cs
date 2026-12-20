@@ -12,9 +12,9 @@ public partial class Menu : CanvasLayer
 	private Button _teurgia1Button = default!;
 	private Button _teurgia1NewButton = default!;
 	private Button _mandala24Button = default!;
-	private Button _mandala24_3DButton = default!;
 	private Button _altarButton = default!;
 	private OptionButton _skyOption = default!;
+	private OptionButton _qualityOption = default!;
 	private Button _exitButton = default!;
 	private Button _selectAudioButton = default!;
 	private Button _clearPlaylistButton = default!;
@@ -35,9 +35,8 @@ public partial class Menu : CanvasLayer
 	[Export] public bool IsStartDattaShown { get; set; }
 	[Export] public bool IsStartMandalaShown { get; set; }
 	[Export] public bool IsStartTeurgia1Shown { get; set; }
-	[Export] public bool IsStartMandala24Shown { get; set; }
-	/// Кнопка «24 божества 3Д»: по умолчанию видна везде, в самой 3D-сцене скрыта
-	[Export] public bool IsStartMandala24_3DShown { get; set; } = true;
+	/// Кнопка «Мандала 24 божеств»: по умолчанию видна везде, в самой этой сцене скрыта
+	[Export] public bool IsStartMandala24Shown { get; set; } = true;
 	/// Кнопка «ВР алтарь»: по умолчанию видна везде, в самой сцене алтаря скрыта
 	[Export] public bool IsStartAltarShown { get; set; } = true;
 
@@ -60,32 +59,25 @@ public partial class Menu : CanvasLayer
 		_mandala24Button = GetNode<Button>("%Mandala24Btn");
 		_mainMenuBtn = GetNode<Button>("%MainMenuBtn");
 		
-		_dattaButton.Visible = IsStartDattaShown;
-		//_mainMenuBtn.Visible = !IsStartDattaShown;
-		// в меню только практики и выход: «Мандала», музыка и настройки скрыты (узлы оставлены в menu_layer.tscn)
+		// в меню только практики и выход: «Датта», «Мандала», музыка и настройки скрыты (узлы оставлены в menu_layer.tscn)
+		_dattaButton.Visible = false;
 		_mandalaButton.Visible = false;
 		_teurgia1Button.Visible = IsStartTeurgia1Shown;
-		// вторая кнопка — новая версия практики Теургии 1 (по новому сценарию); первая — старая
+		// вторая кнопка — новая версия практики Теургии 1 (по новому сценарию); первая — старая. Пока спрятана
 		_teurgia1NewButton = (Button)_teurgia1Button.Duplicate();
 		_teurgia1NewButton.UniqueNameInOwner = false;
 		_teurgia1NewButton.Name = "Teurgia1NewBtn";
 		_teurgia1NewButton.Text = "Теургия 1 — новая версия";
+		_teurgia1NewButton.Visible = false;
 		_teurgia1Button.AddSibling(_teurgia1NewButton);
 		_mandala24Button.Visible = IsStartMandala24Shown;
-		// кнопка 3D-версии мандалы 24 божеств — копия кнопки с картинками, сразу под ней
-		_mandala24_3DButton = (Button)_mandala24Button.Duplicate();
-		_mandala24_3DButton.UniqueNameInOwner = false;
-		_mandala24_3DButton.Name = "Mandala24_3DBtn";
-		_mandala24_3DButton.Text = "24 божества 3Д";
-		_mandala24_3DButton.Visible = IsStartMandala24_3DShown;
-		_mandala24Button.AddSibling(_mandala24_3DButton);
-		// кнопка ВР-алтаря — тоже копия, под кнопкой 3D-мандалы
+		// кнопка ВР-алтаря — копия, под кнопкой мандалы
 		_altarButton = (Button)_mandala24Button.Duplicate();
 		_altarButton.UniqueNameInOwner = false;
 		_altarButton.Name = "AltarBtn";
 		_altarButton.Text = "ВР алтарь";
 		_altarButton.Visible = IsStartAltarShown;
-		_mandala24_3DButton.AddSibling(_altarButton);
+		_mandala24Button.AddSibling(_altarButton);
 		// выбор фона космоса (автозагрузка SpaceSky, src/sky/space_sky.gd) — заголовок как у «Практики» и список
 		var skyLabel = (Label)GetNode<Label>("%Panel/Center/Box/VBoxContainer/PracticesLabel").Duplicate();
 		skyLabel.Text = "Фон";
@@ -105,6 +97,22 @@ public partial class Menu : CanvasLayer
 		{
 			skyLabel.Visible = false;
 			_skyOption.Visible = false;
+		}
+		// качество графики (автозагрузка GraphicsQuality, src/graphics/graphics_quality.gd) — так же, под выбором фона
+		var quality = GetNodeOrNull("/root/GraphicsQuality");
+		if (quality != null)
+		{
+			var qualityLabel = (Label)skyLabel.Duplicate();
+			qualityLabel.Text = "Качество графики";
+			qualityLabel.Visible = true;
+			_skyOption.AddSibling(qualityLabel);
+			_qualityOption = new OptionButton();
+			_qualityOption.Name = "QualityOption";
+			qualityLabel.AddSibling(_qualityOption);
+			foreach (var name in quality.Call("preset_names").AsStringArray())
+				_qualityOption.AddItem(name);
+			_qualityOption.Selected = quality.Get("current").AsInt32();
+			_qualityOption.ItemSelected += index => quality.Call("set_current", (int)index);
 		}
 		_clearPlaylistButton = GetNode<Button>("%ClearPlaylistBtn");
 		_selectAudioButton = GetNode<Button>("%SelectAudioBtn");
@@ -130,7 +138,6 @@ public partial class Menu : CanvasLayer
 		_teurgia1Button.Pressed += Teurgia1ButtonOnPressed;
 		_teurgia1NewButton.Pressed += Teurgia1NewButtonOnPressed;
 		_mandala24Button.Pressed += Mandala24ButtonOnPressed;
-		_mandala24_3DButton.Pressed += Mandala24_3DButtonOnPressed;
 		_altarButton.Pressed += AltarButtonOnPressed;
 		_selectAudioButton.Pressed += SelectAudioButtonOnPressed;
 		_exitButton.Pressed += ()=> GetTree().Quit();
@@ -278,12 +285,6 @@ public partial class Menu : CanvasLayer
 	private void Mandala24ButtonOnPressed()
 	{
 		HideMenu();
-		OpenScene("res://mandala24.tscn");
-	}
-
-	private void Mandala24_3DButtonOnPressed()
-	{
-		HideMenu();
 		OpenScene("res://mandala24_3d.tscn");
 	}
 
@@ -312,7 +313,6 @@ public partial class Menu : CanvasLayer
 		_teurgia1Button.Pressed -= Teurgia1ButtonOnPressed;
 		_teurgia1NewButton.Pressed -= Teurgia1NewButtonOnPressed;
 		_mandala24Button.Pressed -= Mandala24ButtonOnPressed;
-		_mandala24_3DButton.Pressed -= Mandala24_3DButtonOnPressed;
 		_altarButton.Pressed -= AltarButtonOnPressed;
 		_fullScreen.Toggled -= FullScreenToggled;
 		_fileDialog.FilesSelected -= OnFilesSelected;

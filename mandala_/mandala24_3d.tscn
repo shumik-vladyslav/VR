@@ -92,5 +92,4 @@ horizontal_alignment = 1
 IsStartDattaShown = true
 IsStartMandalaShown = true
 IsStartTeurgia1Shown = true
-IsStartMandala24Shown = true
-IsStartMandala24_3DShown = false
+IsStartMandala24Shown = false

@@ -1,6 +1,6 @@
 extends CanvasLayer
 ## Меню практики (Esc): пауза и перемотка с пояснениями, список этапов, подсказки по управлению, настройки, выход.
-## Громкость, чувствительность мыши, чёткость и подписи запоминаются между запусками.
+## Громкость, чувствительность мыши и подписи запоминаются между запусками.
 
 signal close_pressed
 signal pause_pressed
@@ -60,7 +60,6 @@ var _stage_buttons: Array[Button] = []
 var _current_stage := -1
 var _volume: HSlider
 var _sensitivity: HSlider
-var _detail: HSlider
 var _subtitles: CheckButton
 var _fullscreen: CheckButton
 var _speed := 1.0
@@ -79,15 +78,12 @@ func setup(titles: Dictionary, forced_version: int, sensitivity: float, show_tex
 	_build()
 	_volume.value = _config.get_value("practice", "volume", 1.0)
 	_sensitivity.value = _config.get_value("practice", "sensitivity", sensitivity)
-	_detail.value = _config.get_value("practice", "detail", 1.0)
 	_subtitles.button_pressed = _config.get_value("practice", "subtitles", show_text)
 	_volume.value_changed.connect(volume_changed.emit)
 	_sensitivity.value_changed.connect(sensitivity_changed.emit)
-	_detail.value_changed.connect(_set_detail)
 	_subtitles.toggled.connect(subtitles_changed.emit)
 	volume_changed.emit(_volume.value)
 	sensitivity_changed.emit(_sensitivity.value)
-	_set_detail(_detail.value)
 	subtitles_changed.emit(_subtitles.button_pressed)
 	_om_gold = _config.get_value("practice", "om_gold", false)
 	_om_buttons[1 if _om_gold else 0].button_pressed = true
@@ -140,13 +136,11 @@ func refresh(stage_index: int, t: float, duration: float, paused: bool, finished
 			_stage_buttons[i].add_theme_color_override("font_color", GOLD if i == current else TEXT)
 
 func _exit_tree() -> void:
-	get_viewport().scaling_3d_scale = 1.0   # настройка практики: другим сценам она не нужна
 	_save()
 
 func _save() -> void:
 	_config.set_value("practice", "volume", _volume.value)
 	_config.set_value("practice", "sensitivity", _sensitivity.value)
-	_config.set_value("practice", "detail", _detail.value)
 	_config.set_value("practice", "subtitles", _subtitles.button_pressed)
 	_config.set_value("practice", "om_gold", _om_gold)
 	_config.set_value("practice", "version", _version)
@@ -189,7 +183,7 @@ func _build() -> void:
 	panel.custom_minimum_size.x = 1240.0
 	center.add_child(panel)
 	var body := VBoxContainer.new()
-	body.add_theme_constant_override("separation", 12)
+	body.add_theme_constant_override("separation", 6)
 	panel.add_child(body)
 
 	body.add_child(_label("Тантрическая теургия 1", 34, GOLD))
@@ -341,11 +335,10 @@ func _build_help() -> Control:
 	settings.add_theme_constant_override("v_separation", 2)
 	_volume = _slider(0.0, 1.0, 0.01)
 	_sensitivity = _slider(0.05, 0.4, 0.01)
-	_detail = _slider(0.5, 1.0, 0.05)
 	_subtitles = CheckButton.new()
 	_fullscreen = CheckButton.new()
 	_fullscreen.toggled.connect(_set_fullscreen)
-	for row in [["Скорость практики", _build_speed()], ["Знак Ом", _build_om_choice()], ["Фон", _build_sky_choice()], ["Громкость", _volume], ["Чувствительность мыши", _sensitivity], ["Чёткость картинки", _detail], ["Подписи на экране", _subtitles], ["Полный экран", _fullscreen]]:
+	for row in [["Скорость практики", _build_speed()], ["Знак Ом", _build_om_choice()], ["Фон", _build_sky_choice()], ["Громкость", _volume], ["Чувствительность мыши", _sensitivity], ["Качество графики", _build_quality_choice()], ["Подписи на экране", _subtitles], ["Полный экран", _fullscreen]]:
 		settings.add_child(_label(row[0], 19, TEXT))
 		var control: Control = row[1]
 		control.focus_mode = Control.FOCUS_NONE
@@ -406,9 +399,18 @@ func _set_speed(speed: float) -> void:
 	_speed = speed
 	speed_changed.emit(speed)
 
-## Чёткость ниже — видеокарте легче: на слабых компьютерах это главный способ поднять плавность
-func _set_detail(scale: float) -> void:
-	get_viewport().scaling_3d_scale = scale
+## Качество графики — общее для всех сцен (автозагрузка GraphicsQuality, src/graphics/graphics_quality.gd), запоминается
+func _build_quality_choice() -> Control:
+	var opt := OptionButton.new()
+	var quality := get_node_or_null("/root/GraphicsQuality")
+	if quality == null:
+		opt.disabled = true
+		return opt
+	for n in quality.preset_names():
+		opt.add_item(n)
+	opt.selected = quality.current
+	opt.item_selected.connect(quality.set_current)
+	return opt
 
 func _set_fullscreen(on: bool) -> void:
 	var settings := get_node_or_null("/root/SettingsManager")

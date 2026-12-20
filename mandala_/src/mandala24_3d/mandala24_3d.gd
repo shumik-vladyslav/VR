@@ -1,5 +1,5 @@
 extends Node3D
-## Мандала 24 божеств Шри Даттатрейи — в 3D (копия сцены с картинками mandala24.tscn, вместо картинок — фигуры).
+## Мандала 24 божеств Шри Даттатрейи — в 3D. Где модели ещё нет, стоит картинка (images/mandala24/parts).
 ## Датта, Шива и пять Брахм — готовые модели; остальные — модели из нейросети по картинкам (deity_kit.gd),
 ## пока их нет — картинки.
 ## По мандале ходят от первого лица: вход — с юга, через ворота, в центре — Датта.
@@ -26,14 +26,14 @@ const GROUP_COLOR := [
 	Color(0.98, 0.93, 0.8), Color(0.55, 0.12, 0.08), Color(0.12, 0.42, 0.12), Color(0.1, 0.12, 0.4), Color(0.98, 0.93, 0.8),
 ]
 
-## id (как в deity_kit.gd), подпись, точка низа фигуры (м), рост фигуры (м), круг — места те же, что в сцене с картинками
+## id (как в deity_kit.gd), подпись, точка низа фигуры (м), рост фигуры (м), круг — места по сторонам света
 const DEITIES := [
 	["datta", "Шри Даттатрейя", Vector3(0, 0, 0), 3.6, 0],
 
 	["sadyojata", "Садьоджата", Vector3(-6.5, 0, 0), 2.6, 1],
 	["vamadeva", "Вамадева", Vector3(0, 0, -6.5), 2.6, 1],
 	["aghora", "Агхора", Vector3(0, 0, 6.5), 3.2, 1],
-	["tatpurusha", "Татпуруша", Vector3(6.5, 0, 0), 3.2, 1],
+	["tatpurusha", "Татпуруша", Vector3(6.5, 0, 0), 3.43, 1],  # с камнем; сама фигура прежнего размера
 	["ishana_brahma", "Ишана", Vector3(0, 6.0, 0), 2.6, 1],
 
 	# пары — на круге 10 м, бок о бок
@@ -59,6 +59,7 @@ const DEITIES := [
 	["brahma_zenith", "Брахма", Vector3(0, 13.0, 0), 3.2, 4],
 	["vishnu_nadir", "Вишну", Vector3(0, -14.0, 0), 3.2, 4],
 ]
+
 
 ## Места для клавиш 1/2/3: положение глаз (м), поворот (° от взгляда на север, + — влево), наклон (° вверх)
 const POSES := [
@@ -94,6 +95,8 @@ const BUILD_PER_FRAME := 2
 const LOAD_AFTER_FRAMES := 3
 ## самый большой шаг времени анимаций за кадр: после подвисания лучи и проявление продолжаются плавно, а не прыгают вперёд
 const MAX_STEP := 1.0 / 30.0
+## меш плотнее этого (треугольников) упрощается вдали раньше — насколько, решает качество графики
+const DENSE_MESH := 40000
 const PARTS_DIR := "res://images/mandala24/parts/"
 ## как быстро фигура поворачивается к идущему (доля за секунду)
 const TURN_SPEED := 1.5
@@ -105,6 +108,7 @@ var _menu  # меню по Esc (mandala24_menu.gd); общее меню $Menu в
 
 var _figures: Array[Node3D] = []
 var _meshes: Array = []          # у каждой фигуры — её меши (для проявления прозрачностью)
+var _dense: Array[GeometryInstance3D] = []  # очень плотные меши (см. DENSE_MESH)
 var _labels: Array[Label3D] = []
 var _glows: Array[MeshInstance3D] = []
 var _flashes: Array[MeshInstance3D] = []
@@ -155,6 +159,9 @@ var _prof_last := 0
 func _ready() -> void:
 	_floor.scale = Vector3(FLOOR_SCALE, 1.0, FLOOR_SCALE)
 	_setup_menu()
+	var quality := get_node_or_null("/root/GraphicsQuality")
+	if quality != null:
+		quality.changed.connect(_apply_quality)
 	var pose := int(OS.get_environment("M24_VIEW")) if OS.has_environment("M24_VIEW") else 1
 	_go_to(pose - 1)
 	# M24_POSE="x,y,z,поворот°,наклон°" — любая точка для кадра
@@ -330,7 +337,10 @@ func _build_figure(i: int) -> void:
 	var ms: Array = []
 	for c in model.find_children("*", "GeometryInstance3D", true, false):
 		ms.append(c)
+		if c is MeshInstance3D and _triangles(c.mesh) > DENSE_MESH:
+			_dense.append(c)
 	_meshes.append(ms)
+	_apply_quality()
 	_faded.append(true)
 	_warm_left.append(WARM_FRAMES)
 
@@ -378,6 +388,21 @@ func _build_figure(i: int) -> void:
 	var k: int = _counter.get(group, 0)
 	_counter[group] = k + 1
 	_appear_at.append(REVEAL_START + group * REVEAL_GROUP_STEP + k * REVEAL_ITEM_STEP)
+
+func _triangles(mesh: Mesh) -> int:
+	var n := 0
+	if mesh is ArrayMesh:
+		for s in mesh.get_surface_count():
+			n += (mesh as ArrayMesh).surface_get_array_index_len(s) / 3
+	return n
+
+## Качество графики (автозагрузка GraphicsQuality): как рано упрощать вдали самые плотные фигуры
+func _apply_quality(_index := 0) -> void:
+	var quality := get_node_or_null("/root/GraphicsQuality")
+	if quality == null:
+		return
+	for m in _dense:
+		m.lod_bias = quality.dense_lod()
 
 func _go_to(i: int) -> void:
 	var p: Array = POSES[clampi(i, 0, POSES.size() - 1)]

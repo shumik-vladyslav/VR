@@ -15,7 +15,7 @@ run/main_scene="res://Initial.tscn"
 config/features=PackedStringArray("4.3", "C#", "Mobile")
 boot_splash/bg_color=Color(0.22, 0.1, 0.36, 1)
 boot_splash/show_image=false
-config/icon="res://icon.svg"
+config/icon="res://images/om_big.png"
 run/main_scene.teurgia1="res://teurgia1.tscn"
 
 [autoload]
@@ -23,6 +23,7 @@ run/main_scene.teurgia1="res://teurgia1.tscn"
 SettingsManager="*res://src/SettingsManager.cs"
 AudioManager="*res://src/AudioPlayer.tscn"
 SpaceSky="*res://src/sky/space_sky.gd"
+GraphicsQuality="*res://src/graphics/graphics_quality.gd"
 
 [display]
 

@@ -1,7 +1,7 @@
 extends CanvasLayer
 ## Меню 3D-мандалы (Esc), в стиле меню «Теургии 1» (src/practice/practice_menu.gd):
 ## вид каждой 3D-фигуры (цветная или золотая статуя), подсказки по управлению, настройки, выход.
-## Выбор запоминается между запусками.
+## При каждом запуске все фигуры цветные; остальные настройки запоминаются.
 
 signal close_pressed
 signal gold_changed(model_id: String, gold: bool)
@@ -37,28 +37,23 @@ var save_enabled := true
 var _config := ConfigFile.new()
 var _screen: Control
 var _esc_hint: Label
-var _gold := {}                  # id модели → золотая ли
+var _gold := {}                  # id модели → золотая ли (нет в списке — цветная)
 var _gold_buttons := {}          # id модели → [кнопка «Цвет», кнопка «Золото»]
 var _labels: CheckButton
 var _face: CheckButton
 var _sensitivity: HSlider
-var _detail: HSlider
 var _fullscreen: CheckButton
 
 ## figures — [[id модели, подпись], …] фигур, у которых есть 3D-модель
 func setup(figures: Array, sensitivity: float) -> void:
 	_config.load(CONFIG_PATH)
-	_gold = _config.get_value("mandala24", "gold", {})
 	layer = 20
 	_build(figures)
 	_sensitivity.value = _config.get_value("mandala24", "sensitivity", sensitivity)
-	_detail.value = _config.get_value("mandala24", "detail", 1.0)
 	_sensitivity.value_changed.connect(sensitivity_changed.emit)
-	_detail.value_changed.connect(_set_detail)
 	sensitivity_changed.emit(_sensitivity.value)
-	_set_detail(_detail.value)
 	for id: String in _gold_buttons:
-		_gold_buttons[id][1 if is_gold(id) else 0].set_pressed_no_signal(true)
+		_show_choice(id)
 
 func is_gold(model_id: String) -> bool:
 	return bool(_gold.get(model_id, false))
@@ -67,7 +62,13 @@ func is_gold(model_id: String) -> bool:
 func force_gold(model_id: String, gold: bool) -> void:
 	_set_gold(model_id, gold)
 	if _gold_buttons.has(model_id):
-		_gold_buttons[model_id][1 if gold else 0].set_pressed_no_signal(true)
+		_show_choice(model_id)
+
+## Отметить выбранную кнопку. Вторую снимаем сами: без сигнала группа кнопок её не отпускает
+func _show_choice(model_id: String) -> void:
+	var gold := is_gold(model_id)
+	_gold_buttons[model_id][0].set_pressed_no_signal(not gold)
+	_gold_buttons[model_id][1].set_pressed_no_signal(gold)
 
 func is_open() -> bool:
 	return _screen.visible
@@ -90,15 +91,14 @@ func show_hint() -> void:
 	get_tree().create_timer(ESC_HINT_TIME).timeout.connect(_esc_hint.hide)
 
 func _exit_tree() -> void:
-	get_viewport().scaling_3d_scale = 1.0   # окно общее для всех сцен
 	_save()
 
 func _save() -> void:
 	if not save_enabled:
 		return
-	_config.set_value("mandala24", "gold", _gold)
+	if _config.has_section_key("mandala24", "gold"):
+		_config.erase_section_key("mandala24", "gold")   # раньше выбор золота запоминался
 	_config.set_value("mandala24", "sensitivity", _sensitivity.value)
-	_config.set_value("mandala24", "detail", _detail.value)
 	_config.save(CONFIG_PATH)
 
 func _set_gold(model_id: String, gold: bool) -> void:
@@ -224,10 +224,9 @@ func _build_help() -> Control:
 	_face = CheckButton.new()
 	_face.toggled.connect(face_viewer_changed.emit)
 	_sensitivity = _slider(0.05, 0.4, 0.01)
-	_detail = _slider(0.5, 1.0, 0.05)
 	_fullscreen = CheckButton.new()
 	_fullscreen.toggled.connect(_set_fullscreen)
-	for row in [["Подписи", _labels], ["Фигуры смотрят на вас", _face], ["Чувствительность мыши", _sensitivity], ["Чёткость картинки", _detail], ["Полный экран", _fullscreen]]:
+	for row in [["Подписи", _labels], ["Фигуры смотрят на вас", _face], ["Чувствительность мыши", _sensitivity], ["Качество графики", _build_quality_choice()], ["Полный экран", _fullscreen]]:
 		settings.add_child(_label(row[0], 19, TEXT))
 		var control: Control = row[1]
 		control.focus_mode = Control.FOCUS_NONE
@@ -237,9 +236,18 @@ func _build_help() -> Control:
 	col.add_child(settings)
 	return col
 
-## Чёткость ниже — видеокарте легче: на слабых компьютерах это главный способ поднять плавность
-func _set_detail(scale: float) -> void:
-	get_viewport().scaling_3d_scale = scale
+## Качество графики — общее для всех сцен (автозагрузка GraphicsQuality, src/graphics/graphics_quality.gd), запоминается
+func _build_quality_choice() -> Control:
+	var opt := OptionButton.new()
+	var quality := get_node_or_null("/root/GraphicsQuality")
+	if quality == null:
+		opt.disabled = true
+		return opt
+	for n in quality.preset_names():
+		opt.add_item(n)
+	opt.selected = quality.current
+	opt.item_selected.connect(quality.set_current)
+	return opt
 
 func _set_fullscreen(on: bool) -> void:
 	var settings := get_node_or_null("/root/SettingsManager")

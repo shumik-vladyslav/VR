@@ -441,7 +441,7 @@ func _build_help() -> Control:
 	_sensitivity = _slider(0.05, 0.4, 0.01)
 	_fullscreen = CheckButton.new()
 	_fullscreen.toggled.connect(_set_fullscreen)
-	for row in [["Громкость", _volume], ["Чувствительность мыши", _sensitivity], ["Фон", _build_sky_choice()], ["Полный экран", _fullscreen]]:
+	for row in [["Громкость", _volume], ["Чувствительность мыши", _sensitivity], ["Фон", _build_sky_choice()], ["Качество графики", _build_quality_choice()], ["Полный экран", _fullscreen]]:
 		settings.add_child(_label(row[0], 19, TEXT))
 		var control: Control = row[1]
 		control.focus_mode = Control.FOCUS_NONE
@@ -462,6 +462,19 @@ func _build_sky_choice() -> Control:
 		opt.add_item(n)
 	opt.selected = sky.current
 	opt.item_selected.connect(sky.set_current)
+	return opt
+
+## Качество графики — общее для всех сцен (автозагрузка GraphicsQuality, src/graphics/graphics_quality.gd), запоминается
+func _build_quality_choice() -> Control:
+	var opt := OptionButton.new()
+	var quality := get_node_or_null("/root/GraphicsQuality")
+	if quality == null:
+		opt.disabled = true
+		return opt
+	for n in quality.preset_names():
+		opt.add_item(n)
+	opt.selected = quality.current
+	opt.item_selected.connect(quality.set_current)
 	return opt
 
 func _set_fullscreen(on: bool) -> void:
