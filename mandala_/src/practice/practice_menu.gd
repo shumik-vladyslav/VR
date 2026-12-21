@@ -63,7 +63,7 @@ var _sensitivity: HSlider
 var _subtitles: CheckButton
 var _fullscreen: CheckButton
 var _speed := 1.0
-var _om_gold := false
+var _om_gold := true
 var _om_buttons: Array[Button] = []
 
 ## titles — {версия: названия этапов}; forced_version > 0 — эта версия вместо запомненной
@@ -85,7 +85,7 @@ func setup(titles: Dictionary, forced_version: int, sensitivity: float, show_tex
 	volume_changed.emit(_volume.value)
 	sensitivity_changed.emit(_sensitivity.value)
 	subtitles_changed.emit(_subtitles.button_pressed)
-	_om_gold = _config.get_value("practice", "om_gold", false)
+	_om_gold = _config.get_value("practice", "om_gold", true)
 	_om_buttons[1 if _om_gold else 0].button_pressed = true
 	om_gold_changed.emit(_om_gold)
 	_version_buttons[_version].set_pressed_no_signal(true)

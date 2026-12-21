@@ -37,7 +37,7 @@ const ENERGIES := "Пять жизненных энергий"
 const SHEATHS := "Пять тел"
 const INNER := "Внутренний инструмент"
 # Двадцать одна таттва — с момента, когда ведущий её называет: [начало, конец, номер, группа, название].
-# Номер — и часть тела на схеме. Первая таттва звучит дважды: в записи 22 Ом
+# Первая таттва звучит дважды: в записи 22 Ом
 const TATTVAS := [
 	[93.0, 120.5, 1, ACTION, "Язык"],
 	[121.0, 132.5, 2, ACTION, "Руки"],
@@ -62,8 +62,6 @@ const TATTVAS := [
 	[519.0, 534.0, 21, INNER, "Настраиваемся на Абсолют, на Всевышний источник"],
 	[534.5, 560.0, 21, INNER, "Читта, манас, буддхи и ахамкара воссоединяются с чистым светом высшего «Я»"],
 ]
-# Когда на экране схема тела: группы таттв целиком, между таттвами она не гаснет
-const CHART := [Vector2(93.0, 170.5), Vector2(196.0, 266.0), Vector2(285.0, 355.0), Vector2(377.0, 560.0)]
 
 var CUES: Array = []
 
@@ -104,18 +102,10 @@ func apply(t: float, fx) -> void:
 	var final_white := smoothstep(DISSOLVE.x + 1.0, DISSOLVE.y - 1.0, t) * (1.0 - smoothstep(RETURN_AT, RETURN_AT + 7.0, t))
 	fx.whiteout = maxf(final_white, 0.85 * dissolve)
 
-	# Схема тела: светится то, что называет ведущий; на каждый Ом — ярче
-	fx.chart_alpha = 0.0
-	for c in CHART:
-		fx.chart_alpha = maxf(fx.chart_alpha, _win(t, c.x, c.y, 1.0, 1.0))
-	fx.chart_pulse = chant
-
 	fx.title = ""
 	fx.text = ""
 	fx.text_alpha = 0.0
 	for v in TATTVAS:
-		if t >= v[0]:
-			fx.chart_part = v[2]
 		if t >= v[0] and t <= v[1]:
 			fx.title = "%d из 21  ·  %s" % [v[2], v[4]]
 			fx.text = v[3]
