@@ -30,6 +30,8 @@ const HEAD_TILAKS := ["Plane", "Plane_001", "Plane_002"]
 const BODY_SCALE := 0.75
 ## Глаза модели (центральная голова, у поверхности лица), в координатах модели
 const MODEL_EYE := Vector3(0.0, 3.03, 0.0)
+## Центр лотоса в координатах модели (по горизонтали)
+const LOTUS_CENTER := Vector3(0.05, 0.0, -0.36)
 const MIRROR_SIZE := Vector2(1.7, 2.3)
 ## Где зеркало относительно практикующего: впереди слева, чуть ниже глаз, повёрнуто к нему —
 ## по центру остаётся виден Даттатрейя на лотосе
@@ -275,6 +277,14 @@ static func _is_central_head(center: Vector3, box: AABB) -> bool:
 ## Где сейчас должно быть тело Даттатрейи-практикующего (мировые координаты)
 func body_transform() -> Transform3D:
 	return _pivot.global_transform * _body_local
+
+## Практикующий преобразился и сидит на своём лотосе
+func seat_shown() -> bool:
+	return _body.visible
+
+## Ось лотоса под практикующим (на высоте глаз): лотос модели чуть сзади от глаз
+func seat_axis(eye: Vector3, yaw: float) -> Vector3:
+	return eye + Basis(Vector3.UP, yaw) * (Basis(Vector3.UP, PI) * LOTUS_CENTER * BODY_SCALE)
 
 ## shown — объёмный Даттатрейя проявлен (datta_reveal этапа)
 func commit(shown: bool) -> void:

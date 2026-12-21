@@ -102,6 +102,10 @@ var _paused_before_menu := false
 var _offering
 var _cam: Camera3D
 var _pos := Vector3.ZERO
+## Где лотос под практикующим был в прошлом кадре
+var _seat_last := Vector3.ZERO
+var _seat_known := false
+const SEAT_PUSH_SPEED := 1.5
 var _yaw := 0.0
 var _pitch := 0.0
 ## Настройки проверочных запусков: читаются один раз, в кадре обращений к окружению нет
@@ -369,7 +373,21 @@ func _move(delta: float) -> void:
 			flat = flat.normalized() * walk_radius
 			_pos.x = mandala_center.x + flat.x
 			_pos.z = mandala_center.y + flat.y
+	_keep_seat_off_tables(delta)
 	_apply_camera()
+
+## Лотос под практикующим останавливается перед столами подношений, а не проходит сквозь них.
+## Если он появился уже внутри стола, практикующего плавно отодвигает
+func _keep_seat_off_tables(delta: float) -> void:
+	var seat: Variant = _fx.seat_axis(_pos, _yaw) if _fx else null
+	if seat == null:
+		_seat_known = false
+		return
+	var step: float = (seat - _seat_last).length() if _seat_known else 0.0
+	var push: Vector3 = _offering.seat_push(seat).limit_length(step + SEAT_PUSH_SPEED * delta)
+	_pos += push
+	_seat_last = seat + push
+	_seat_known = true
 
 func _apply_camera() -> void:
 	if _cam == null:

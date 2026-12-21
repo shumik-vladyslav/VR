@@ -25,6 +25,12 @@ const HANDFUL := 40
 const FLOWERS_TAKEN := 20
 const REACH := 2.8          # с какого расстояния (по горизонтали) можно взять
 
+## Лотос под практикующим (transformation.gd) по слоям: [верх, низ (м ниже глаз), радиус] — измерено по модели
+const SEAT_PROFILE := [[1.45, 1.65, 1.56], [1.65, 2.05, 1.52], [2.05, 2.25, 1.72], [2.25, 2.45, 1.8]]
+## Стол по слоям: [низ, верх, радиус] до масштаба: подножие, колонна, низ столешницы, столешница, подношения на блюде
+const TABLE_PROFILE := [[0.0, 0.07, 0.32], [0.07, 0.66, 0.11], [0.66, 0.735, 0.25], [0.735, 0.81, 0.46], [0.81, 1.1, 0.225]]
+const SEAT_GAP := 0.05
+
 enum Kind { PETALS, FLOWER, FRUIT, LAMP, INCENSE, WATER }
 
 ## Предметы, которыми описывают круги перед Даттатрейей (как при аарти): размер в руке и в полёте (масштаб узла)
@@ -343,6 +349,31 @@ func interact() -> void:
 			_vessel.add_child(f)
 			_hand_flowers.append(f)
 		_hand_hint.text = "ЛКМ — поднести цветы"
+
+## Насколько сдвинуть лотос практикующего, чтобы он не проходил сквозь столы. seat — ось лотоса на высоте глаз
+func seat_push(seat: Vector3) -> Vector3:
+	var at := seat
+	for pass_index in 4:   # столы стоят рядом: сдвиг от одного может задеть соседний
+		for st in _stations:
+			var node: Node3D = st.node
+			if not node.is_visible_in_tree():
+				continue
+			var away := Vector2(at.x - node.global_position.x, at.z - node.global_position.z)
+			var need := _seat_distance(seat.y - node.global_position.y)
+			if away.length() < need:
+				away = (away.normalized() if away.length() > 0.01 else Vector2.DOWN) * need
+				at.x = node.global_position.x + away.x
+				at.z = node.global_position.z + away.y
+	return at - seat
+
+## На каком расстоянии от оси стола может стоять ось лотоса, если глаза на высоте eye над полом
+func _seat_distance(eye: float) -> float:
+	var need := 0.0
+	for s in SEAT_PROFILE:
+		for t in TABLE_PROFILE:
+			if eye - s[1] < t[1] * world_scale and eye - s[0] > t[0] * world_scale:
+				need = maxf(need, s[2] + t[2] * world_scale + SEAT_GAP)
+	return need
 
 func _nearest_station() -> Dictionary:
 	var best := {}

@@ -326,6 +326,12 @@ func follow(eye_position: Vector3, yaw: float) -> void:
 	if _om_pivot:
 		_om_pivot.global_transform = Transform3D(Basis(Vector3.UP, yaw), eye_position)
 
+## Ось лотоса под практикующим; null — лотоса под ним сейчас нет (до преображения)
+func seat_axis(eye_position: Vector3, yaw: float) -> Variant:
+	if _transformation == null or not _transformation.seat_shown():
+		return null
+	return _transformation.seat_axis(eye_position, yaw)
+
 ## Всё погасить — перед началом этапа, чтобы эффекты прошлого этапа не оставались
 func reset() -> void:
 	om_intensity = 0.0; om_halo = 0.0; rays_out = 0.0; rays_in = 0.0
