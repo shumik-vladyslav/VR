@@ -2,20 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dmpq6we4eh1vy"
-path.s3tc="res://.godot/imported/sarasvati_difuse22222.png-fcd4c13f0fa4c0ccb992ac245d20371c.s3tc.ctex"
+uid="uid://c6i885ix5lwd1"
+path.s3tc="res://.godot/imported/sarasvati_normalMap2.png-42da8b325681cf9772f8da74eb9f6c4a.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "efc6af210635a61a0beba0f5ccdee5b4"
+"md5": "0f80cfe5d899bc5f32a3c43030d85b51"
 }
 
 [deps]
 
-source_file="res://models/gods/mandala24_3d/sarasvati_difuse22222.png"
-dest_files=["res://.godot/imported/sarasvati_difuse22222.png-fcd4c13f0fa4c0ccb992ac245d20371c.s3tc.ctex"]
+source_file="res://models/gods/mandala24_3d/sarasvati_normalMap2.png"
+dest_files=["res://.godot/imported/sarasvati_normalMap2.png-42da8b325681cf9772f8da74eb9f6c4a.s3tc.ctex"]
 
 [params]
 
@@ -23,7 +23,7 @@ compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/hdr_compression=1
-compress/normal_map=2
+compress/normal_map=1
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

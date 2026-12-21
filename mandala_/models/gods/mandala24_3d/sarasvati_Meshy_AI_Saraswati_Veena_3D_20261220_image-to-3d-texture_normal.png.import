@@ -2,20 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cpv7cucs7xxpb"
-path.s3tc="res://.godot/imported/sarasvati_faceMetallic-faceRoughness.png-44bf7ba41fb6efb4abaf314dd983ad51.s3tc.ctex"
+uid="uid://dqy1kfp404rim"
+path.s3tc="res://.godot/imported/sarasvati_Meshy_AI_Saraswati_Veena_3D_20261220_image-to-3d-texture_normal.png-e087ed9db29f0dabe6bfbc1851de7044.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "aeeca1887ccddd34720ea9fccd99c0cc"
+"md5": "c992d629548918a9e88147e506de3711"
 }
 
 [deps]
 
-source_file="res://models/gods/mandala24_3d/sarasvati_faceMetallic-faceRoughness.png"
-dest_files=["res://.godot/imported/sarasvati_faceMetallic-faceRoughness.png-44bf7ba41fb6efb4abaf314dd983ad51.s3tc.ctex"]
+source_file="res://models/gods/mandala24_3d/sarasvati_Meshy_AI_Saraswati_Veena_3D_20261220_image-to-3d-texture_normal.png"
+dest_files=["res://.godot/imported/sarasvati_Meshy_AI_Saraswati_Veena_3D_20261220_image-to-3d-texture_normal.png-e087ed9db29f0dabe6bfbc1851de7044.s3tc.ctex"]
 
 [params]
 
@@ -23,7 +23,7 @@ compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/hdr_compression=1
-compress/normal_map=2
+compress/normal_map=1
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1
