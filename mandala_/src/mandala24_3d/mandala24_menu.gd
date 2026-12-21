@@ -134,7 +134,7 @@ func _build(figures: Array) -> void:
 	_screen.add_child(center)
 	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var panel := PanelContainer.new()
-	panel.custom_minimum_size.x = 1240.0
+	panel.custom_minimum_size.x = 1480.0
 	center.add_child(panel)
 	var body := VBoxContainer.new()
 	body.add_theme_constant_override("separation", 12)
@@ -160,7 +160,7 @@ func _build(figures: Array) -> void:
 ## Вид каждой 3D-фигуры: цветная или золотая статуя
 func _build_figures(figures: Array) -> Control:
 	var col := VBoxContainer.new()
-	col.custom_minimum_size.x = 520.0
+	col.custom_minimum_size.x = 780.0
 	col.add_theme_constant_override("separation", 5)
 	var head := HBoxContainer.new()
 	head.add_theme_constant_override("separation", 6)
@@ -172,11 +172,20 @@ func _build_figures(figures: Array) -> Control:
 		b.add_theme_font_size_override("font_size", 18)
 		head.add_child(b)
 	col.add_child(head)
-	var grid := GridContainer.new()
-	grid.columns = 2
-	grid.add_theme_constant_override("h_separation", 20)
-	grid.add_theme_constant_override("v_separation", 4)
-	for f in figures:
+	# в две колонки: всех фигур больше, чем помещается по высоте экрана
+	var grids := HBoxContainer.new()
+	grids.add_theme_constant_override("separation", 32)
+	var rows := ceili(figures.size() / 2.0)
+	var grid: GridContainer
+	for i in figures.size():
+		if i % rows == 0:
+			grid = GridContainer.new()
+			grid.columns = 2
+			grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			grid.add_theme_constant_override("h_separation", 14)
+			grid.add_theme_constant_override("v_separation", 4)
+			grids.add_child(grid)
+		var f: Array = figures[i]
 		var id: String = f[0]
 		var caption := _label(f[1], 20, TEXT)
 		caption.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -189,12 +198,12 @@ func _build_figures(figures: Array) -> Control:
 			var b := _button("Золото" if gold else "Цвет", _set_gold.bind(id, gold))
 			b.toggle_mode = true
 			b.button_group = group
-			b.custom_minimum_size.x = 104.0
+			b.custom_minimum_size.x = 92.0
 			pair.append(b)
 			row.add_child(b)
 		_gold_buttons[id] = pair
 		grid.add_child(row)
-	col.add_child(grid)
+	col.add_child(grids)
 	var note := _label("Золото — фигура как статуя: тот же рельеф, но вся из золота. Картинки не меняются.", 17, DIM)
 	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	col.add_child(note)
