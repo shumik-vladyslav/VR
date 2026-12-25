@@ -1,5 +1,6 @@
 extends Node
-## Выбор фона космоса (автозагрузка SpaceSky): пять космосов и два дневных фона — голубое небо, небо и горы.
+## Выбор фона (автозагрузка SpaceSky): пять космосов, два дневных фона — голубое небо, небо и горы — и храм,
+## внутри которого стоит сцена.
 ## Сцены с туманностью Nebula 4 4k — главное меню, Датта, «Теургия 1»,
 ## ВР-алтарь — менять не нужно: при появлении WorldEnvironment модуль сам узнаёт в нём эту туманность
 ## и ставит выбранный фон. Яркость берётся из сцены (energy_multiplier туманности × gain фона),
@@ -22,7 +23,21 @@ const PRESETS := [
 	# дневные фоны: яркость не зависит от того, как в сцене подобрана туманность (fixed — energy = gain / яркость фона сцены)
 	{"name": "Голубое небо", "texture": "res://textures/space/sky.png", "gain": 1.0, "fixed": true},
 	{"name": "Небо и горы", "texture": "res://textures/space/mountains.png", "gain": 1.0, "fixed": true},
+	# не картинка, а настоящий 3D-зал вокруг (temple/temple.gd); панорама того же зала — для отражений в золоте
+	{"name": "Индуистский храм", "texture": "res://textures/temple/temple_pano.png", "gain": 1.0, "fixed": true, "temple": true},
 ]
+const TEMPLE := "res://src/sky/temple/temple.gd"
+const TEMPLE_FILES := ["res://models/temple/temple.glb", "res://models/temple/flames.json", "res://textures/temple/temple_arch.png",
+	"res://textures/temple/temple_dome.png", "res://textures/temple/temple_wall.png", "res://textures/temple/temple_floor.png",
+	"res://textures/temple/temple_flora.png", "res://textures/temple/temple_arch_n.png",
+	"res://textures/temple/temple_dome_n.png", "res://textures/temple/temple_wall_n.png"]
+## Как зал стоит в каждой сцене: at — середина пола, scale — размер, yaw — поворот (°), gain — яркость
+const TEMPLE_PLACES := {
+	"res://teurgia1.tscn": {"at": Vector3(0.05, -0.21, -0.36), "scale": 1.0, "yaw": 0.0, "gain": 1.0},
+	"res://main.tscn": {"at": Vector3(0.05, -0.21, -0.36), "scale": 1.0, "yaw": 0.0, "gain": 1.0},
+	"res://altar.tscn": {"at": Vector3(0.0, -0.4, 3.5), "scale": 0.66, "yaw": 0.0, "gain": 1.0},
+	"res://src/app/App.tscn": {"at": Vector3(5.0, -2.9, -1.1), "scale": 1.0, "yaw": -77.8, "gain": 1.0},
+}
 
 var current := 0
 
@@ -32,10 +47,20 @@ func _ready() -> void:
 		current = clampi(int(cfg.get_value("sky", "preset", 0)), 0, PRESETS.size() - 1)
 	if OS.has_environment("SPACE_SKY"):
 		current = clampi(int(OS.get_environment("SPACE_SKY")), 0, PRESETS.size() - 1)
+	if not _available(current):
+		current = 0
 	get_tree().node_added.connect(_on_node_added)
 	# первая сцена попадает в дерево раньше, чем готова автозагрузка, — её окружение ищем сами
 	for we in get_tree().root.find_children("*", "WorldEnvironment", true, false):
 		_register(we)
+
+## Все ли файлы фона на месте: без них сцена остаётся с исходной туманностью, а не падает
+func _available(index: int) -> bool:
+	var p: Dictionary = PRESETS[index]
+	var files: Array = [p["texture"]] if p["texture"] != "" else []
+	if p.has("temple"):
+		files.append_array(TEMPLE_FILES)
+	return files.all(func(f: String) -> bool: return ResourceLoader.exists(f) or FileAccess.file_exists(f))
 
 func preset_names() -> PackedStringArray:
 	var out := PackedStringArray()
@@ -45,12 +70,16 @@ func preset_names() -> PackedStringArray:
 
 func set_current(index: int) -> void:
 	current = clampi(index, 0, PRESETS.size() - 1)
+	if not _available(current):
+		push_warning("Фон «%s»: файлы ещё не готовы" % PRESETS[current]["name"])
+		current = 0
 	var cfg := ConfigFile.new()
 	cfg.load(CFG)
 	cfg.set_value("sky", "preset", current)
 	cfg.save(CFG)
 	for we in get_tree().get_nodes_in_group("space_sky"):
 		_apply((we as WorldEnvironment).environment)
+		_place_temple(we)
 	changed.emit(current)
 
 func _on_node_added(node: Node) -> void:
@@ -69,6 +98,28 @@ func _register(we: WorldEnvironment) -> void:
 		env.set_meta("space_sky_orig", mat)
 	we.add_to_group("space_sky")
 	_apply(env)
+	_place_temple.call_deferred(we)
+
+## Ставит зал храма в сцену этого окружения или убирает его. Файлы зала читаются только когда он выбран
+func _place_temple(we: WorldEnvironment) -> void:
+	if not is_instance_valid(we) or not we.is_inside_tree():
+		return
+	var old := we.get_node_or_null("Temple")
+	var wanted: bool = PRESETS[current].has("temple")
+	if old:
+		if wanted:
+			return
+		old.name = "OldTemple"   # имя освобождается сразу, а сам зал — в конце кадра
+		old.queue_free()
+	if not wanted:
+		return
+	var scene := we.owner.scene_file_path if we.owner else ""
+	var place: Dictionary = TEMPLE_PLACES.get(scene, TEMPLE_PLACES["res://main.tscn"])
+	var temple: Node3D = load(TEMPLE).new()
+	temple.name = "Temple"
+	temple.gain = place["gain"]
+	temple.transform = Transform3D(Basis(Vector3.UP, deg_to_rad(place["yaw"])).scaled(Vector3.ONE * float(place["scale"])), place["at"])
+	we.add_child(temple)
 
 func _apply(env: Environment) -> void:
 	var orig: PanoramaSkyMaterial = env.get_meta("space_sky_orig")
