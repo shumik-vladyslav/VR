@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://1m0i0le6xy8j"
 path.s3tc="res://.godot/imported/brahma_low_low_Material_2.png-820a007d6fb108208893c4b4871633d2.s3tc.ctex"
+path.etc2="res://.godot/imported/brahma_low_low_Material_2.png-820a007d6fb108208893c4b4871633d2.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://models/gods/mandala24_3d/brahma_low_low_Material_2.png"
-dest_files=["res://.godot/imported/brahma_low_low_Material_2.png-820a007d6fb108208893c4b4871633d2.s3tc.ctex"]
+dest_files=["res://.godot/imported/brahma_low_low_Material_2.png-820a007d6fb108208893c4b4871633d2.s3tc.ctex", "res://.godot/imported/brahma_low_low_Material_2.png-820a007d6fb108208893c4b4871633d2.etc2.ctex"]
 
 [params]
 

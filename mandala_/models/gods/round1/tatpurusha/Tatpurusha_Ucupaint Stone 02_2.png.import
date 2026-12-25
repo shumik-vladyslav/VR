@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://ot3ueulyd4s1"
 path.bptc="res://.godot/imported/Tatpurusha_Ucupaint Stone 02_2.png-fc1dac7e734f3fac7ab03d1ed6c68b70.bptc.ctex"
+path.astc="res://.godot/imported/Tatpurusha_Ucupaint Stone 02_2.png-fc1dac7e734f3fac7ab03d1ed6c68b70.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://models/gods/round1/tatpurusha/Tatpurusha_Ucupaint Stone 02_2.png"
-dest_files=["res://.godot/imported/Tatpurusha_Ucupaint Stone 02_2.png-fc1dac7e734f3fac7ab03d1ed6c68b70.bptc.ctex"]
+dest_files=["res://.godot/imported/Tatpurusha_Ucupaint Stone 02_2.png-fc1dac7e734f3fac7ab03d1ed6c68b70.bptc.ctex", "res://.godot/imported/Tatpurusha_Ucupaint Stone 02_2.png-fc1dac7e734f3fac7ab03d1ed6c68b70.astc.ctex"]
 
 [params]
 

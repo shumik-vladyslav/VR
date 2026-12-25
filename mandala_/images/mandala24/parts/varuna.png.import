@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dm6yymrxd01po"
 path.s3tc="res://.godot/imported/varuna.png-9d9651805df5c18d7a82efcd961829e8.s3tc.ctex"
+path.etc2="res://.godot/imported/varuna.png-9d9651805df5c18d7a82efcd961829e8.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://images/mandala24/parts/varuna.png"
-dest_files=["res://.godot/imported/varuna.png-9d9651805df5c18d7a82efcd961829e8.s3tc.ctex"]
+dest_files=["res://.godot/imported/varuna.png-9d9651805df5c18d7a82efcd961829e8.s3tc.ctex", "res://.godot/imported/varuna.png-9d9651805df5c18d7a82efcd961829e8.etc2.ctex"]
 
 [params]
 

@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bjijdklbo07lm"
 path.bptc="res://.godot/imported/Ishana_Ucupaint Stone 02_8.png-02b4323f3d2c0ae406031ee2a8e4c939.bptc.ctex"
+path.astc="res://.godot/imported/Ishana_Ucupaint Stone 02_8.png-02b4323f3d2c0ae406031ee2a8e4c939.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://models/gods/round1/ishana/Ishana_Ucupaint Stone 02_8.png"
-dest_files=["res://.godot/imported/Ishana_Ucupaint Stone 02_8.png-02b4323f3d2c0ae406031ee2a8e4c939.bptc.ctex"]
+dest_files=["res://.godot/imported/Ishana_Ucupaint Stone 02_8.png-02b4323f3d2c0ae406031ee2a8e4c939.bptc.ctex", "res://.godot/imported/Ishana_Ucupaint Stone 02_8.png-02b4323f3d2c0ae406031ee2a8e4c939.astc.ctex"]
 
 [params]
 

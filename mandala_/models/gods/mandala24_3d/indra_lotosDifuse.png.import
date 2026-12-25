@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bcxqt555eoi14"
 path.s3tc="res://.godot/imported/indra_lotosDifuse.png-1a90bd7619c7b3cf60cacf3830a30f32.s3tc.ctex"
+path.etc2="res://.godot/imported/indra_lotosDifuse.png-1a90bd7619c7b3cf60cacf3830a30f32.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://models/gods/mandala24_3d/indra_lotosDifuse.png"
-dest_files=["res://.godot/imported/indra_lotosDifuse.png-1a90bd7619c7b3cf60cacf3830a30f32.s3tc.ctex"]
+dest_files=["res://.godot/imported/indra_lotosDifuse.png-1a90bd7619c7b3cf60cacf3830a30f32.s3tc.ctex", "res://.godot/imported/indra_lotosDifuse.png-1a90bd7619c7b3cf60cacf3830a30f32.etc2.ctex"]
 
 [params]
 

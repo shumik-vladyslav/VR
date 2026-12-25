@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cv1wtybbvm76o"
 path.s3tc="res://.godot/imported/Datta_low_Material_3_BaseMap_skin.png-b9661b462c92e2163c22f8180065dfd4.s3tc.ctex"
+path.etc2="res://.godot/imported/Datta_low_Material_3_BaseMap_skin.png-b9661b462c92e2163c22f8180065dfd4.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://models/gods/teurgia1/main/textures/Datta_low_Material_3_BaseMap_skin.png"
-dest_files=["res://.godot/imported/Datta_low_Material_3_BaseMap_skin.png-b9661b462c92e2163c22f8180065dfd4.s3tc.ctex"]
+dest_files=["res://.godot/imported/Datta_low_Material_3_BaseMap_skin.png-b9661b462c92e2163c22f8180065dfd4.s3tc.ctex", "res://.godot/imported/Datta_low_Material_3_BaseMap_skin.png-b9661b462c92e2163c22f8180065dfd4.etc2.ctex"]
 
 [params]
 

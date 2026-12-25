@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://boafca4y4a1qw"
 path.s3tc="res://.godot/imported/Lotos_Lotos034_color.png-723c086bd455d5801df3e3da7bdfeebd.s3tc.ctex"
+path.etc2="res://.godot/imported/Lotos_Lotos034_color.png-723c086bd455d5801df3e3da7bdfeebd.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://models/gods/round1/vamadeva/Lotos_Lotos034_color.png"
-dest_files=["res://.godot/imported/Lotos_Lotos034_color.png-723c086bd455d5801df3e3da7bdfeebd.s3tc.ctex"]
+dest_files=["res://.godot/imported/Lotos_Lotos034_color.png-723c086bd455d5801df3e3da7bdfeebd.s3tc.ctex", "res://.godot/imported/Lotos_Lotos034_color.png-723c086bd455d5801df3e3da7bdfeebd.etc2.ctex"]
 
 [params]
 

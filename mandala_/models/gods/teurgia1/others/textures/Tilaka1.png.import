@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://c7dqhae7nl6cw"
 path.s3tc="res://.godot/imported/Tilaka1.png-46afae5b6a15ee3304f6ca117bcddb10.s3tc.ctex"
+path.etc2="res://.godot/imported/Tilaka1.png-46afae5b6a15ee3304f6ca117bcddb10.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://models/gods/teurgia1/others/textures/Tilaka1.png"
-dest_files=["res://.godot/imported/Tilaka1.png-46afae5b6a15ee3304f6ca117bcddb10.s3tc.ctex"]
+dest_files=["res://.godot/imported/Tilaka1.png-46afae5b6a15ee3304f6ca117bcddb10.s3tc.ctex", "res://.godot/imported/Tilaka1.png-46afae5b6a15ee3304f6ca117bcddb10.etc2.ctex"]
 
 [params]
 

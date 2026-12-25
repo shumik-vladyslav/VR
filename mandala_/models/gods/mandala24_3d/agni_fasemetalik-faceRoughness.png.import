@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://c0m8c8s2au471"
 path.s3tc="res://.godot/imported/agni_fasemetalik-faceRoughness.png-851a313c3bcfc643cd4c99ceb181161b.s3tc.ctex"
+path.etc2="res://.godot/imported/agni_fasemetalik-faceRoughness.png-851a313c3bcfc643cd4c99ceb181161b.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://models/gods/mandala24_3d/agni_fasemetalik-faceRoughness.png"
-dest_files=["res://.godot/imported/agni_fasemetalik-faceRoughness.png-851a313c3bcfc643cd4c99ceb181161b.s3tc.ctex"]
+dest_files=["res://.godot/imported/agni_fasemetalik-faceRoughness.png-851a313c3bcfc643cd4c99ceb181161b.s3tc.ctex", "res://.godot/imported/agni_fasemetalik-faceRoughness.png-851a313c3bcfc643cd4c99ceb181161b.etc2.ctex"]
 
 [params]
 

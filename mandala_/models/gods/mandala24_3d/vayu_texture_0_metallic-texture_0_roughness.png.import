@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dtu0y2cjhf44m"
 path.s3tc="res://.godot/imported/vayu_texture_0_metallic-texture_0_roughness.png-f3a8a526952aee1715f7039e2be7a790.s3tc.ctex"
+path.etc2="res://.godot/imported/vayu_texture_0_metallic-texture_0_roughness.png-f3a8a526952aee1715f7039e2be7a790.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://models/gods/mandala24_3d/vayu_texture_0_metallic-texture_0_roughness.png"
-dest_files=["res://.godot/imported/vayu_texture_0_metallic-texture_0_roughness.png-f3a8a526952aee1715f7039e2be7a790.s3tc.ctex"]
+dest_files=["res://.godot/imported/vayu_texture_0_metallic-texture_0_roughness.png-f3a8a526952aee1715f7039e2be7a790.s3tc.ctex", "res://.godot/imported/vayu_texture_0_metallic-texture_0_roughness.png-f3a8a526952aee1715f7039e2be7a790.etc2.ctex"]
 
 [params]
 

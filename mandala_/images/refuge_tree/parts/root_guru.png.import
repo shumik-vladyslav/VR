@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://vhav3gdn230f"
 path.s3tc="res://.godot/imported/root_guru.png-314d1d00ad9560c7eb13f094c489b0f0.s3tc.ctex"
+path.etc2="res://.godot/imported/root_guru.png-314d1d00ad9560c7eb13f094c489b0f0.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://images/refuge_tree/parts/root_guru.png"
-dest_files=["res://.godot/imported/root_guru.png-314d1d00ad9560c7eb13f094c489b0f0.s3tc.ctex"]
+dest_files=["res://.godot/imported/root_guru.png-314d1d00ad9560c7eb13f094c489b0f0.s3tc.ctex", "res://.godot/imported/root_guru.png-314d1d00ad9560c7eb13f094c489b0f0.etc2.ctex"]
 
 [params]
 

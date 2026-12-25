@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://435wfrf0c5dt"
 path.s3tc="res://.godot/imported/violet.png-066a2bbc675e7625884187455bc75a5c.s3tc.ctex"
+path.etc2="res://.godot/imported/violet.png-066a2bbc675e7625884187455bc75a5c.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://textures/space/violet.png"
-dest_files=["res://.godot/imported/violet.png-066a2bbc675e7625884187455bc75a5c.s3tc.ctex"]
+dest_files=["res://.godot/imported/violet.png-066a2bbc675e7625884187455bc75a5c.s3tc.ctex", "res://.godot/imported/violet.png-066a2bbc675e7625884187455bc75a5c.etc2.ctex"]
 
 [params]
 

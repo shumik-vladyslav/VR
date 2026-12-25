@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dhwk7s2b8knyv"
 path.bptc="res://.godot/imported/Datta_low_Material_3_BaseMap.1001.tga-24c248c0324b7c87c8f387e0e72dbb96.bptc.ctex"
+path.astc="res://.godot/imported/Datta_low_Material_3_BaseMap.1001.tga-24c248c0324b7c87c8f387e0e72dbb96.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://models/gods/datta/main/textures/Datta_low_Material_3_BaseMap.1001.tga"
-dest_files=["res://.godot/imported/Datta_low_Material_3_BaseMap.1001.tga-24c248c0324b7c87c8f387e0e72dbb96.bptc.ctex"]
+dest_files=["res://.godot/imported/Datta_low_Material_3_BaseMap.1001.tga-24c248c0324b7c87c8f387e0e72dbb96.bptc.ctex", "res://.godot/imported/Datta_low_Material_3_BaseMap.1001.tga-24c248c0324b7c87c8f387e0e72dbb96.astc.ctex"]
 
 [params]
 

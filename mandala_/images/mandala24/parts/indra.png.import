@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bxkxu6vmmlg8u"
 path.s3tc="res://.godot/imported/indra.png-cdbd16f44becd3266c2aadf89531f404.s3tc.ctex"
+path.etc2="res://.godot/imported/indra.png-cdbd16f44becd3266c2aadf89531f404.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://images/mandala24/parts/indra.png"
-dest_files=["res://.godot/imported/indra.png-cdbd16f44becd3266c2aadf89531f404.s3tc.ctex"]
+dest_files=["res://.godot/imported/indra.png-cdbd16f44becd3266c2aadf89531f404.s3tc.ctex", "res://.godot/imported/indra.png-cdbd16f44becd3266c2aadf89531f404.etc2.ctex"]
 
 [params]
 

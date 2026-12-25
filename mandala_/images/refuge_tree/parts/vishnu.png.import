@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://c2e0byg3rguwl"
 path.s3tc="res://.godot/imported/vishnu.png-86a39e0db701a7d88f473f394bac305c.s3tc.ctex"
+path.etc2="res://.godot/imported/vishnu.png-86a39e0db701a7d88f473f394bac305c.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://images/refuge_tree/parts/vishnu.png"
-dest_files=["res://.godot/imported/vishnu.png-86a39e0db701a7d88f473f394bac305c.s3tc.ctex"]
+dest_files=["res://.godot/imported/vishnu.png-86a39e0db701a7d88f473f394bac305c.s3tc.ctex", "res://.godot/imported/vishnu.png-86a39e0db701a7d88f473f394bac305c.etc2.ctex"]
 
 [params]
 

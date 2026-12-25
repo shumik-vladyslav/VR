@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://c4ldkcpn7m4r"
 path.s3tc="res://.godot/imported/row9_4.png-96a1b8fdc80cfb849df99f4a672d3a21.s3tc.ctex"
+path.etc2="res://.godot/imported/row9_4.png-96a1b8fdc80cfb849df99f4a672d3a21.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://images/refuge_tree/parts/row9_4.png"
-dest_files=["res://.godot/imported/row9_4.png-96a1b8fdc80cfb849df99f4a672d3a21.s3tc.ctex"]
+dest_files=["res://.godot/imported/row9_4.png-96a1b8fdc80cfb849df99f4a672d3a21.s3tc.ctex", "res://.godot/imported/row9_4.png-96a1b8fdc80cfb849df99f4a672d3a21.etc2.ctex"]
 
 [params]
 

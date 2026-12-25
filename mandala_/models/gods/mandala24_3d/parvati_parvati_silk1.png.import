@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://d1fg55lcv2xa5"
 path.s3tc="res://.godot/imported/parvati_parvati_silk1.png-4d4de620a04767d8529d8941585aa684.s3tc.ctex"
+path.etc2="res://.godot/imported/parvati_parvati_silk1.png-4d4de620a04767d8529d8941585aa684.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://models/gods/mandala24_3d/parvati_parvati_silk1.png"
-dest_files=["res://.godot/imported/parvati_parvati_silk1.png-4d4de620a04767d8529d8941585aa684.s3tc.ctex"]
+dest_files=["res://.godot/imported/parvati_parvati_silk1.png-4d4de620a04767d8529d8941585aa684.s3tc.ctex", "res://.godot/imported/parvati_parvati_silk1.png-4d4de620a04767d8529d8941585aa684.etc2.ctex"]
 
 [params]
 

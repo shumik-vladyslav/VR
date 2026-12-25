@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bpay5eshg4l6u"
 path.bptc="res://.godot/imported/Tatpurusha_Ucupaint material3 Metallic-Ucupaint material3 Roughness.png-56b993d7a036e441b7a96b9fe21dfa9f.bptc.ctex"
+path.astc="res://.godot/imported/Tatpurusha_Ucupaint material3 Metallic-Ucupaint material3 Roughness.png-56b993d7a036e441b7a96b9fe21dfa9f.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://models/gods/round1/tatpurusha/Tatpurusha_Ucupaint material3 Metallic-Ucupaint material3 Roughness.png"
-dest_files=["res://.godot/imported/Tatpurusha_Ucupaint material3 Metallic-Ucupaint material3 Roughness.png-56b993d7a036e441b7a96b9fe21dfa9f.bptc.ctex"]
+dest_files=["res://.godot/imported/Tatpurusha_Ucupaint material3 Metallic-Ucupaint material3 Roughness.png-56b993d7a036e441b7a96b9fe21dfa9f.bptc.ctex", "res://.godot/imported/Tatpurusha_Ucupaint material3 Metallic-Ucupaint material3 Roughness.png-56b993d7a036e441b7a96b9fe21dfa9f.astc.ctex"]
 
 [params]
 

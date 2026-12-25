@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cse40frb11egq"
 path.s3tc="res://.godot/imported/vayu_normal_map.png-dff17bcf58afb7a7ff3aafd614b2d68f.s3tc.ctex"
+path.etc2="res://.godot/imported/vayu_normal_map.png-dff17bcf58afb7a7ff3aafd614b2d68f.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://models/gods/mandala24_3d/vayu_normal_map.png"
-dest_files=["res://.godot/imported/vayu_normal_map.png-dff17bcf58afb7a7ff3aafd614b2d68f.s3tc.ctex"]
+dest_files=["res://.godot/imported/vayu_normal_map.png-dff17bcf58afb7a7ff3aafd614b2d68f.s3tc.ctex", "res://.godot/imported/vayu_normal_map.png-dff17bcf58afb7a7ff3aafd614b2d68f.etc2.ctex"]
 
 [params]
 

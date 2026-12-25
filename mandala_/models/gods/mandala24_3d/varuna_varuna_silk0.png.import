@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cl0wdrus0s8rj"
 path.s3tc="res://.godot/imported/varuna_varuna_silk0.png-11ea8352ed46c3c8de169ca364b17737.s3tc.ctex"
+path.etc2="res://.godot/imported/varuna_varuna_silk0.png-11ea8352ed46c3c8de169ca364b17737.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://models/gods/mandala24_3d/varuna_varuna_silk0.png"
-dest_files=["res://.godot/imported/varuna_varuna_silk0.png-11ea8352ed46c3c8de169ca364b17737.s3tc.ctex"]
+dest_files=["res://.godot/imported/varuna_varuna_silk0.png-11ea8352ed46c3c8de169ca364b17737.s3tc.ctex", "res://.godot/imported/varuna_varuna_silk0.png-11ea8352ed46c3c8de169ca364b17737.etc2.ctex"]
 
 [params]
 

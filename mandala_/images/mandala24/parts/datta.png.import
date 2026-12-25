@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://p7s4dvvk43io"
 path.s3tc="res://.godot/imported/datta.png-d92830c1bf7aef9c687d2c8b4510cd5a.s3tc.ctex"
+path.etc2="res://.godot/imported/datta.png-d92830c1bf7aef9c687d2c8b4510cd5a.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://images/mandala24/parts/datta.png"
-dest_files=["res://.godot/imported/datta.png-d92830c1bf7aef9c687d2c8b4510cd5a.s3tc.ctex"]
+dest_files=["res://.godot/imported/datta.png-d92830c1bf7aef9c687d2c8b4510cd5a.s3tc.ctex", "res://.godot/imported/datta.png-d92830c1bf7aef9c687d2c8b4510cd5a.etc2.ctex"]
 
 [params]
 

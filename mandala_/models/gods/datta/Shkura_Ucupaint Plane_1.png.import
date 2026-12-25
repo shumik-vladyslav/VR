@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bs4sirepwlts5"
 path.bptc="res://.godot/imported/Shkura_Ucupaint Plane_1.png-f6558b9afa3770e96b656769e2986224.bptc.ctex"
+path.astc="res://.godot/imported/Shkura_Ucupaint Plane_1.png-f6558b9afa3770e96b656769e2986224.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://models/gods/datta/Shkura_Ucupaint Plane_1.png"
-dest_files=["res://.godot/imported/Shkura_Ucupaint Plane_1.png-f6558b9afa3770e96b656769e2986224.bptc.ctex"]
+dest_files=["res://.godot/imported/Shkura_Ucupaint Plane_1.png-f6558b9afa3770e96b656769e2986224.bptc.ctex", "res://.godot/imported/Shkura_Ucupaint Plane_1.png-f6558b9afa3770e96b656769e2986224.astc.ctex"]
 
 [params]
 

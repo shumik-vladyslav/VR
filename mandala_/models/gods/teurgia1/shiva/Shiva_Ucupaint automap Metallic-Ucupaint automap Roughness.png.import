@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://crxru3usnbv4f"
 path.s3tc="res://.godot/imported/Shiva_Ucupaint automap Metallic-Ucupaint automap Roughness.png-972f08ae045d2644f0d1a56650d2af88.s3tc.ctex"
+path.etc2="res://.godot/imported/Shiva_Ucupaint automap Metallic-Ucupaint automap Roughness.png-972f08ae045d2644f0d1a56650d2af88.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://models/gods/teurgia1/shiva/Shiva_Ucupaint automap Metallic-Ucupaint automap Roughness.png"
-dest_files=["res://.godot/imported/Shiva_Ucupaint automap Metallic-Ucupaint automap Roughness.png-972f08ae045d2644f0d1a56650d2af88.s3tc.ctex"]
+dest_files=["res://.godot/imported/Shiva_Ucupaint automap Metallic-Ucupaint automap Roughness.png-972f08ae045d2644f0d1a56650d2af88.s3tc.ctex", "res://.godot/imported/Shiva_Ucupaint automap Metallic-Ucupaint automap Roughness.png-972f08ae045d2644f0d1a56650d2af88.etc2.ctex"]
 
 [params]
 

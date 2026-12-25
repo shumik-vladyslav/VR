@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bvjnk1fibhmcu"
 path.s3tc="res://.godot/imported/mask4.png-a0943a6342d125b294cab2168e4f5873.s3tc.ctex"
+path.etc2="res://.godot/imported/mask4.png-a0943a6342d125b294cab2168e4f5873.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://models/gods/teurgia1/others/lotos_materials/textures/mask4.png"
-dest_files=["res://.godot/imported/mask4.png-a0943a6342d125b294cab2168e4f5873.s3tc.ctex"]
+dest_files=["res://.godot/imported/mask4.png-a0943a6342d125b294cab2168e4f5873.s3tc.ctex", "res://.godot/imported/mask4.png-a0943a6342d125b294cab2168e4f5873.etc2.ctex"]
 
 [params]
 

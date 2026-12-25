@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://nxrslss54a"
 path.s3tc="res://.godot/imported/parvati.png-899ae7443d2764876965526f248a477d.s3tc.ctex"
+path.etc2="res://.godot/imported/parvati.png-899ae7443d2764876965526f248a477d.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://images/mandala24/parts/parvati.png"
-dest_files=["res://.godot/imported/parvati.png-899ae7443d2764876965526f248a477d.s3tc.ctex"]
+dest_files=["res://.godot/imported/parvati.png-899ae7443d2764876965526f248a477d.s3tc.ctex", "res://.godot/imported/parvati.png-899ae7443d2764876965526f248a477d.etc2.ctex"]
 
 [params]
 

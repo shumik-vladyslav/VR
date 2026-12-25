@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dxabp3dvqgrx5"
 path.bptc="res://.godot/imported/Tilaka1.png-23c3553d3eb2c300d9f933d0f2305d79.bptc.ctex"
+path.astc="res://.godot/imported/Tilaka1.png-23c3553d3eb2c300d9f933d0f2305d79.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://models/gods/datta/others/textures/Tilaka1.png"
-dest_files=["res://.godot/imported/Tilaka1.png-23c3553d3eb2c300d9f933d0f2305d79.bptc.ctex"]
+dest_files=["res://.godot/imported/Tilaka1.png-23c3553d3eb2c300d9f933d0f2305d79.bptc.ctex", "res://.godot/imported/Tilaka1.png-23c3553d3eb2c300d9f933d0f2305d79.astc.ctex"]
 
 [params]
 

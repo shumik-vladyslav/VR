@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dreqcgj8ue3oo"
 path.bptc="res://.godot/imported/Girlanda_low_Material.002_MaskMap.1001.tga-37e6c8f95da2f764263880be35518b42.bptc.ctex"
+path.astc="res://.godot/imported/Girlanda_low_Material.002_MaskMap.1001.tga-37e6c8f95da2f764263880be35518b42.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://models/gods/datta/mala/textures/Girlanda_low_Material.002_MaskMap.1001.tga"
-dest_files=["res://.godot/imported/Girlanda_low_Material.002_MaskMap.1001.tga-37e6c8f95da2f764263880be35518b42.bptc.ctex"]
+dest_files=["res://.godot/imported/Girlanda_low_Material.002_MaskMap.1001.tga-37e6c8f95da2f764263880be35518b42.bptc.ctex", "res://.godot/imported/Girlanda_low_Material.002_MaskMap.1001.tga-37e6c8f95da2f764263880be35518b42.astc.ctex"]
 
 [params]
 

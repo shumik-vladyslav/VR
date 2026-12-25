@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bhhiuri601iye"
 path.s3tc="res://.godot/imported/vamadeva_hands_BaseColor.jpg-1db55bbfcbce7953c5a2647f82783a96.s3tc.ctex"
+path.etc2="res://.godot/imported/vamadeva_hands_BaseColor.jpg-1db55bbfcbce7953c5a2647f82783a96.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://models/gods/mandala24_3d/vamadeva_hands_BaseColor.jpg"
-dest_files=["res://.godot/imported/vamadeva_hands_BaseColor.jpg-1db55bbfcbce7953c5a2647f82783a96.s3tc.ctex"]
+dest_files=["res://.godot/imported/vamadeva_hands_BaseColor.jpg-1db55bbfcbce7953c5a2647f82783a96.s3tc.ctex", "res://.godot/imported/vamadeva_hands_BaseColor.jpg-1db55bbfcbce7953c5a2647f82783a96.etc2.ctex"]
 
 [params]
 

@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dsorym3o5umko"
 path.s3tc="res://.godot/imported/Girlanda_low_Material.002_Normal.1001.tga-5c7738592d9fed38c720e210f86aa195.s3tc.ctex"
+path.etc2="res://.godot/imported/Girlanda_low_Material.002_Normal.1001.tga-5c7738592d9fed38c720e210f86aa195.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://models/gods/teurgia1/mala/textures/Girlanda_low_Material.002_Normal.1001.tga"
-dest_files=["res://.godot/imported/Girlanda_low_Material.002_Normal.1001.tga-5c7738592d9fed38c720e210f86aa195.s3tc.ctex"]
+dest_files=["res://.godot/imported/Girlanda_low_Material.002_Normal.1001.tga-5c7738592d9fed38c720e210f86aa195.s3tc.ctex", "res://.godot/imported/Girlanda_low_Material.002_Normal.1001.tga-5c7738592d9fed38c720e210f86aa195.etc2.ctex"]
 
 [params]
 

@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bg1yfdvn3l0p5"
 path.s3tc="res://.godot/imported/kubera_kubaraFacaMetalic-kubaraFaceRoughness.png-dce7fc7f24074ab061e79dc2a8c2e926.s3tc.ctex"
+path.etc2="res://.godot/imported/kubera_kubaraFacaMetalic-kubaraFaceRoughness.png-dce7fc7f24074ab061e79dc2a8c2e926.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://models/gods/mandala24_3d/kubera_kubaraFacaMetalic-kubaraFaceRoughness.png"
-dest_files=["res://.godot/imported/kubera_kubaraFacaMetalic-kubaraFaceRoughness.png-dce7fc7f24074ab061e79dc2a8c2e926.s3tc.ctex"]
+dest_files=["res://.godot/imported/kubera_kubaraFacaMetalic-kubaraFaceRoughness.png-dce7fc7f24074ab061e79dc2a8c2e926.s3tc.ctex", "res://.godot/imported/kubera_kubaraFacaMetalic-kubaraFaceRoughness.png-dce7fc7f24074ab061e79dc2a8c2e926.etc2.ctex"]
 
 [params]
 

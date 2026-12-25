@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bj7vhke1enjnb"
 path.s3tc="res://.godot/imported/agni.png-b6212aa0c59553b1ded2d9c26d85b1e9.s3tc.ctex"
+path.etc2="res://.godot/imported/agni.png-b6212aa0c59553b1ded2d9c26d85b1e9.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://images/mandala24/parts/agni.png"
-dest_files=["res://.godot/imported/agni.png-b6212aa0c59553b1ded2d9c26d85b1e9.s3tc.ctex"]
+dest_files=["res://.godot/imported/agni.png-b6212aa0c59553b1ded2d9c26d85b1e9.s3tc.ctex", "res://.godot/imported/agni.png-b6212aa0c59553b1ded2d9c26d85b1e9.etc2.ctex"]
 
 [params]
 

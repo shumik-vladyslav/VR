@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://ds1q2ik60vk0s"
 path.s3tc="res://.godot/imported/lakshmi_lakshmi_silk2.png-cacc2d331bd585e7ba1610a6155f633f.s3tc.ctex"
+path.etc2="res://.godot/imported/lakshmi_lakshmi_silk2.png-cacc2d331bd585e7ba1610a6155f633f.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://models/gods/mandala24_3d/lakshmi_lakshmi_silk2.png"
-dest_files=["res://.godot/imported/lakshmi_lakshmi_silk2.png-cacc2d331bd585e7ba1610a6155f633f.s3tc.ctex"]
+dest_files=["res://.godot/imported/lakshmi_lakshmi_silk2.png-cacc2d331bd585e7ba1610a6155f633f.s3tc.ctex", "res://.godot/imported/lakshmi_lakshmi_silk2.png-cacc2d331bd585e7ba1610a6155f633f.etc2.ctex"]
 
 [params]
 

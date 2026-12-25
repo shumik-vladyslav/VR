@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://s5yl7rm7ugj2"
 path.s3tc="res://.godot/imported/ishana_brahma.png-bf52b3b3d24ef57b9c3d45352ac764f3.s3tc.ctex"
+path.etc2="res://.godot/imported/ishana_brahma.png-bf52b3b3d24ef57b9c3d45352ac764f3.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://images/mandala24/parts/ishana_brahma.png"
-dest_files=["res://.godot/imported/ishana_brahma.png-bf52b3b3d24ef57b9c3d45352ac764f3.s3tc.ctex"]
+dest_files=["res://.godot/imported/ishana_brahma.png-bf52b3b3d24ef57b9c3d45352ac764f3.s3tc.ctex", "res://.godot/imported/ishana_brahma.png-bf52b3b3d24ef57b9c3d45352ac764f3.etc2.ctex"]
 
 [params]
 

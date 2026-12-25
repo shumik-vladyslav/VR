@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bsinwopau3tbg"
 path.bptc="res://.godot/imported/Ishana_Ucupaint UVMap Metallic-Ucupaint UVMap Roughness.png-653a69ab2357f3165fb3d55a22d13469.bptc.ctex"
+path.astc="res://.godot/imported/Ishana_Ucupaint UVMap Metallic-Ucupaint UVMap Roughness.png-653a69ab2357f3165fb3d55a22d13469.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://models/gods/round1/ishana/Ishana_Ucupaint UVMap Metallic-Ucupaint UVMap Roughness.png"
-dest_files=["res://.godot/imported/Ishana_Ucupaint UVMap Metallic-Ucupaint UVMap Roughness.png-653a69ab2357f3165fb3d55a22d13469.bptc.ctex"]
+dest_files=["res://.godot/imported/Ishana_Ucupaint UVMap Metallic-Ucupaint UVMap Roughness.png-653a69ab2357f3165fb3d55a22d13469.bptc.ctex", "res://.godot/imported/Ishana_Ucupaint UVMap Metallic-Ucupaint UVMap Roughness.png-653a69ab2357f3165fb3d55a22d13469.astc.ctex"]
 
 [params]
 

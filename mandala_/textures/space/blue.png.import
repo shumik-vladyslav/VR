@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bundaf1o5hngp"
 path.s3tc="res://.godot/imported/blue.png-5b5465119e1bc2b957b6c74ac7dee40b.s3tc.ctex"
+path.etc2="res://.godot/imported/blue.png-5b5465119e1bc2b957b6c74ac7dee40b.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://textures/space/blue.png"
-dest_files=["res://.godot/imported/blue.png-5b5465119e1bc2b957b6c74ac7dee40b.s3tc.ctex"]
+dest_files=["res://.godot/imported/blue.png-5b5465119e1bc2b957b6c74ac7dee40b.s3tc.ctex", "res://.godot/imported/blue.png-5b5465119e1bc2b957b6c74ac7dee40b.etc2.ctex"]
 
 [params]
 

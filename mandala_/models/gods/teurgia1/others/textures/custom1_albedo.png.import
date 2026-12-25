@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://c3nh1c3isrdwq"
 path.s3tc="res://.godot/imported/custom1_albedo.png-cfa2ad37db6d43df69eb38112a852545.s3tc.ctex"
+path.etc2="res://.godot/imported/custom1_albedo.png-cfa2ad37db6d43df69eb38112a852545.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://models/gods/teurgia1/others/textures/custom1_albedo.png"
-dest_files=["res://.godot/imported/custom1_albedo.png-cfa2ad37db6d43df69eb38112a852545.s3tc.ctex"]
+dest_files=["res://.godot/imported/custom1_albedo.png-cfa2ad37db6d43df69eb38112a852545.s3tc.ctex", "res://.godot/imported/custom1_albedo.png-cfa2ad37db6d43df69eb38112a852545.etc2.ctex"]
 
 [params]
 

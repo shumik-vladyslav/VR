@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://csrv20hl4ogbq"
 path.s3tc="res://.godot/imported/aghora.png-492b8c9a76d992ddd1a8933d5e6a2150.s3tc.ctex"
+path.etc2="res://.godot/imported/aghora.png-492b8c9a76d992ddd1a8933d5e6a2150.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://images/mandala24/parts/aghora.png"
-dest_files=["res://.godot/imported/aghora.png-492b8c9a76d992ddd1a8933d5e6a2150.s3tc.ctex"]
+dest_files=["res://.godot/imported/aghora.png-492b8c9a76d992ddd1a8933d5e6a2150.s3tc.ctex", "res://.godot/imported/aghora.png-492b8c9a76d992ddd1a8933d5e6a2150.etc2.ctex"]
 
 [params]
 

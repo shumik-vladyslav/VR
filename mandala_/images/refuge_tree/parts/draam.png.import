@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://sat3qttbrlrn"
 path.s3tc="res://.godot/imported/draam.png-5282386757ee88e1e9a6fc2e8a7afd35.s3tc.ctex"
+path.etc2="res://.godot/imported/draam.png-5282386757ee88e1e9a6fc2e8a7afd35.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://images/refuge_tree/parts/draam.png"
-dest_files=["res://.godot/imported/draam.png-5282386757ee88e1e9a6fc2e8a7afd35.s3tc.ctex"]
+dest_files=["res://.godot/imported/draam.png-5282386757ee88e1e9a6fc2e8a7afd35.s3tc.ctex", "res://.godot/imported/draam.png-5282386757ee88e1e9a6fc2e8a7afd35.etc2.ctex"]
 
 [params]
 

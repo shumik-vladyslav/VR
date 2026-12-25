@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cx05wt7h3t32a"
 path.s3tc="res://.godot/imported/varuna_lotosNormalmap.png-1a09b72d0cbd25a819927c7cf7f9a425.s3tc.ctex"
+path.etc2="res://.godot/imported/varuna_lotosNormalmap.png-1a09b72d0cbd25a819927c7cf7f9a425.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://models/gods/mandala24_3d/varuna_lotosNormalmap.png"
-dest_files=["res://.godot/imported/varuna_lotosNormalmap.png-1a09b72d0cbd25a819927c7cf7f9a425.s3tc.ctex"]
+dest_files=["res://.godot/imported/varuna_lotosNormalmap.png-1a09b72d0cbd25a819927c7cf7f9a425.s3tc.ctex", "res://.godot/imported/varuna_lotosNormalmap.png-1a09b72d0cbd25a819927c7cf7f9a425.etc2.ctex"]
 
 [params]
 

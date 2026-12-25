@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://i4wp7o1cgiba"
 path.s3tc="res://.godot/imported/Rosa_low_LightMapUV_BaseMap.1001.tga-92843ce82817a27c2dad27958ad8cabd.s3tc.ctex"
+path.etc2="res://.godot/imported/Rosa_low_LightMapUV_BaseMap.1001.tga-92843ce82817a27c2dad27958ad8cabd.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://models/gods/teurgia1/rose/textures/Rosa_low_LightMapUV_BaseMap.1001.tga"
-dest_files=["res://.godot/imported/Rosa_low_LightMapUV_BaseMap.1001.tga-92843ce82817a27c2dad27958ad8cabd.s3tc.ctex"]
+dest_files=["res://.godot/imported/Rosa_low_LightMapUV_BaseMap.1001.tga-92843ce82817a27c2dad27958ad8cabd.s3tc.ctex", "res://.godot/imported/Rosa_low_LightMapUV_BaseMap.1001.tga-92843ce82817a27c2dad27958ad8cabd.etc2.ctex"]
 
 [params]
 

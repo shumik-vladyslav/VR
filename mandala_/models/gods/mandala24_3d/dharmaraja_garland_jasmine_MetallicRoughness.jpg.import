@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bjrae17t5wu14"
 path.s3tc="res://.godot/imported/dharmaraja_garland_jasmine_MetallicRoughness.jpg-d63df301efa342f4c6f544fd80a71167.s3tc.ctex"
+path.etc2="res://.godot/imported/dharmaraja_garland_jasmine_MetallicRoughness.jpg-d63df301efa342f4c6f544fd80a71167.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://models/gods/mandala24_3d/dharmaraja_garland_jasmine_MetallicRoughness.jpg"
-dest_files=["res://.godot/imported/dharmaraja_garland_jasmine_MetallicRoughness.jpg-d63df301efa342f4c6f544fd80a71167.s3tc.ctex"]
+dest_files=["res://.godot/imported/dharmaraja_garland_jasmine_MetallicRoughness.jpg-d63df301efa342f4c6f544fd80a71167.s3tc.ctex", "res://.godot/imported/dharmaraja_garland_jasmine_MetallicRoughness.jpg-d63df301efa342f4c6f544fd80a71167.etc2.ctex"]
 
 [params]
 

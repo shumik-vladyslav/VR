@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://b82iw18qla1jk"
 path.bptc="res://.godot/imported/custom1_albedo.png-82dd08a6d1e0d34a5c809d7f198fe1f3.bptc.ctex"
+path.astc="res://.godot/imported/custom1_albedo.png-82dd08a6d1e0d34a5c809d7f198fe1f3.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://models/gods/datta/others/textures/custom1_albedo.png"
-dest_files=["res://.godot/imported/custom1_albedo.png-82dd08a6d1e0d34a5c809d7f198fe1f3.bptc.ctex"]
+dest_files=["res://.godot/imported/custom1_albedo.png-82dd08a6d1e0d34a5c809d7f198fe1f3.bptc.ctex", "res://.godot/imported/custom1_albedo.png-82dd08a6d1e0d34a5c809d7f198fe1f3.astc.ctex"]
 
 [params]
 

@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://83p0l4hublch"
 path.bptc="res://.godot/imported/Rosa_low_LightMapUV_Normal.1001.tga-ce0678ea1225c134b7b948686a545fea.bptc.ctex"
+path.astc="res://.godot/imported/Rosa_low_LightMapUV_Normal.1001.tga-ce0678ea1225c134b7b948686a545fea.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://models/gods/datta/rose/textures/Rosa_low_LightMapUV_Normal.1001.tga"
-dest_files=["res://.godot/imported/Rosa_low_LightMapUV_Normal.1001.tga-ce0678ea1225c134b7b948686a545fea.bptc.ctex"]
+dest_files=["res://.godot/imported/Rosa_low_LightMapUV_Normal.1001.tga-ce0678ea1225c134b7b948686a545fea.bptc.ctex", "res://.godot/imported/Rosa_low_LightMapUV_Normal.1001.tga-ce0678ea1225c134b7b948686a545fea.astc.ctex"]
 
 [params]
 

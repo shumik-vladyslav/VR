@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://banjts13v3hkq"
 path.s3tc="res://.godot/imported/vamadeva_head_BaseColor.jpg-f3f45675d837118627d3b299bd0d36a0.s3tc.ctex"
+path.etc2="res://.godot/imported/vamadeva_head_BaseColor.jpg-f3f45675d837118627d3b299bd0d36a0.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://models/gods/mandala24_3d/vamadeva_head_BaseColor.jpg"
-dest_files=["res://.godot/imported/vamadeva_head_BaseColor.jpg-f3f45675d837118627d3b299bd0d36a0.s3tc.ctex"]
+dest_files=["res://.godot/imported/vamadeva_head_BaseColor.jpg-f3f45675d837118627d3b299bd0d36a0.s3tc.ctex", "res://.godot/imported/vamadeva_head_BaseColor.jpg-f3f45675d837118627d3b299bd0d36a0.etc2.ctex"]
 
 [params]
 

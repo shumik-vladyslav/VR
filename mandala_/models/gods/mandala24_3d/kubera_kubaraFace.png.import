@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://b6571rvu3e1ws"
 path.s3tc="res://.godot/imported/kubera_kubaraFace.png-a5bbabbde44561d3f6baba3e5c31c3a8.s3tc.ctex"
+path.etc2="res://.godot/imported/kubera_kubaraFace.png-a5bbabbde44561d3f6baba3e5c31c3a8.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://models/gods/mandala24_3d/kubera_kubaraFace.png"
-dest_files=["res://.godot/imported/kubera_kubaraFace.png-a5bbabbde44561d3f6baba3e5c31c3a8.s3tc.ctex"]
+dest_files=["res://.godot/imported/kubera_kubaraFace.png-a5bbabbde44561d3f6baba3e5c31c3a8.s3tc.ctex", "res://.godot/imported/kubera_kubaraFace.png-a5bbabbde44561d3f6baba3e5c31c3a8.etc2.ctex"]
 
 [params]
 

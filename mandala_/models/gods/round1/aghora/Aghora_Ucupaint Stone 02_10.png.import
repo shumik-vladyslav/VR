@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://hkyl3msmvgi3"
 path.bptc="res://.godot/imported/Aghora_Ucupaint Stone 02_10.png-c3c9c0f646ab480395377a4f8dfa24e1.bptc.ctex"
+path.astc="res://.godot/imported/Aghora_Ucupaint Stone 02_10.png-c3c9c0f646ab480395377a4f8dfa24e1.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://models/gods/round1/aghora/Aghora_Ucupaint Stone 02_10.png"
-dest_files=["res://.godot/imported/Aghora_Ucupaint Stone 02_10.png-c3c9c0f646ab480395377a4f8dfa24e1.bptc.ctex"]
+dest_files=["res://.godot/imported/Aghora_Ucupaint Stone 02_10.png-c3c9c0f646ab480395377a4f8dfa24e1.bptc.ctex", "res://.godot/imported/Aghora_Ucupaint Stone 02_10.png-c3c9c0f646ab480395377a4f8dfa24e1.astc.ctex"]
 
 [params]
 

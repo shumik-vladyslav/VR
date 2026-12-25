@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://consu8ipb8f0r"
 path.s3tc="res://.godot/imported/dharmaraja_buffalo_Normal.jpg-12eb286da635b25241c23a48ce718f8c.s3tc.ctex"
+path.etc2="res://.godot/imported/dharmaraja_buffalo_Normal.jpg-12eb286da635b25241c23a48ce718f8c.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://models/gods/mandala24_3d/dharmaraja_buffalo_Normal.jpg"
-dest_files=["res://.godot/imported/dharmaraja_buffalo_Normal.jpg-12eb286da635b25241c23a48ce718f8c.s3tc.ctex"]
+dest_files=["res://.godot/imported/dharmaraja_buffalo_Normal.jpg-12eb286da635b25241c23a48ce718f8c.s3tc.ctex", "res://.godot/imported/dharmaraja_buffalo_Normal.jpg-12eb286da635b25241c23a48ce718f8c.etc2.ctex"]
 
 [params]
 

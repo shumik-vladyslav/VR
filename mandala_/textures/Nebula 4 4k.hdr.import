@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dbtwtehb8d542"
 path.bptc="res://.godot/imported/Nebula 4 4k.hdr-3a87d5435b67a769630f1da5fcb909c8.bptc.ctex"
+path.astc="res://.godot/imported/Nebula 4 4k.hdr-3a87d5435b67a769630f1da5fcb909c8.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://textures/Nebula 4 4k.hdr"
-dest_files=["res://.godot/imported/Nebula 4 4k.hdr-3a87d5435b67a769630f1da5fcb909c8.bptc.ctex"]
+dest_files=["res://.godot/imported/Nebula 4 4k.hdr-3a87d5435b67a769630f1da5fcb909c8.bptc.ctex", "res://.godot/imported/Nebula 4 4k.hdr-3a87d5435b67a769630f1da5fcb909c8.astc.ctex"]
 
 [params]
 

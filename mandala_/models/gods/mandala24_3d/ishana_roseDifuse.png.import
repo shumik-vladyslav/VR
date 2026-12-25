@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cpiubqxtvheli"
 path.s3tc="res://.godot/imported/ishana_roseDifuse.png-8b8936a89df7139cb5908b894a0e9863.s3tc.ctex"
+path.etc2="res://.godot/imported/ishana_roseDifuse.png-8b8936a89df7139cb5908b894a0e9863.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://models/gods/mandala24_3d/ishana_roseDifuse.png"
-dest_files=["res://.godot/imported/ishana_roseDifuse.png-8b8936a89df7139cb5908b894a0e9863.s3tc.ctex"]
+dest_files=["res://.godot/imported/ishana_roseDifuse.png-8b8936a89df7139cb5908b894a0e9863.s3tc.ctex", "res://.godot/imported/ishana_roseDifuse.png-8b8936a89df7139cb5908b894a0e9863.etc2.ctex"]
 
 [params]
 

@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://b0sncaokxowkj"
 path.s3tc="res://.godot/imported/indra_gold_c.png-bf7ed76e18053539ec09f21e729bbb04.s3tc.ctex"
+path.etc2="res://.godot/imported/indra_gold_c.png-bf7ed76e18053539ec09f21e729bbb04.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://models/gods/mandala24_3d/indra_gold_c.png"
-dest_files=["res://.godot/imported/indra_gold_c.png-bf7ed76e18053539ec09f21e729bbb04.s3tc.ctex"]
+dest_files=["res://.godot/imported/indra_gold_c.png-bf7ed76e18053539ec09f21e729bbb04.s3tc.ctex", "res://.godot/imported/indra_gold_c.png-bf7ed76e18053539ec09f21e729bbb04.etc2.ctex"]
 
 [params]
 

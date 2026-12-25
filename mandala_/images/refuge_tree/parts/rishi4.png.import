@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://c1da7qd2n1llp"
 path.s3tc="res://.godot/imported/rishi4.png-97def9d796e3081635122d3ebb1db386.s3tc.ctex"
+path.etc2="res://.godot/imported/rishi4.png-97def9d796e3081635122d3ebb1db386.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://images/refuge_tree/parts/rishi4.png"
-dest_files=["res://.godot/imported/rishi4.png-97def9d796e3081635122d3ebb1db386.s3tc.ctex"]
+dest_files=["res://.godot/imported/rishi4.png-97def9d796e3081635122d3ebb1db386.s3tc.ctex", "res://.godot/imported/rishi4.png-97def9d796e3081635122d3ebb1db386.etc2.ctex"]
 
 [params]
 

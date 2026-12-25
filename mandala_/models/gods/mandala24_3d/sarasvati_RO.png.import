@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dwk1t18xh08fc"
 path.s3tc="res://.godot/imported/sarasvati_RO.png-eb081e315934b8f9d27f25fcf981a3f5.s3tc.ctex"
+path.etc2="res://.godot/imported/sarasvati_RO.png-eb081e315934b8f9d27f25fcf981a3f5.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://models/gods/mandala24_3d/sarasvati_RO.png"
-dest_files=["res://.godot/imported/sarasvati_RO.png-eb081e315934b8f9d27f25fcf981a3f5.s3tc.ctex"]
+dest_files=["res://.godot/imported/sarasvati_RO.png-eb081e315934b8f9d27f25fcf981a3f5.s3tc.ctex", "res://.godot/imported/sarasvati_RO.png-eb081e315934b8f9d27f25fcf981a3f5.etc2.ctex"]
 
 [params]
 

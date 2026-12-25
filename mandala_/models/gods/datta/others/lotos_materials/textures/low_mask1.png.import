@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cppkfo2u6hywo"
 path.bptc="res://.godot/imported/low_mask1.png-97303e699aad2779f715ab06b48fad9b.bptc.ctex"
+path.astc="res://.godot/imported/low_mask1.png-97303e699aad2779f715ab06b48fad9b.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://models/gods/datta/others/lotos_materials/textures/low_mask1.png"
-dest_files=["res://.godot/imported/low_mask1.png-97303e699aad2779f715ab06b48fad9b.bptc.ctex"]
+dest_files=["res://.godot/imported/low_mask1.png-97303e699aad2779f715ab06b48fad9b.bptc.ctex", "res://.godot/imported/low_mask1.png-97303e699aad2779f715ab06b48fad9b.astc.ctex"]
 
 [params]
 

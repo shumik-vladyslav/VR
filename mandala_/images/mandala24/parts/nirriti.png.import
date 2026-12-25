@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://chpcyu17gtcgy"
 path.s3tc="res://.godot/imported/nirriti.png-53a4281cdd918797aa8f369dd1cab57c.s3tc.ctex"
+path.etc2="res://.godot/imported/nirriti.png-53a4281cdd918797aa8f369dd1cab57c.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://images/mandala24/parts/nirriti.png"
-dest_files=["res://.godot/imported/nirriti.png-53a4281cdd918797aa8f369dd1cab57c.s3tc.ctex"]
+dest_files=["res://.godot/imported/nirriti.png-53a4281cdd918797aa8f369dd1cab57c.s3tc.ctex", "res://.godot/imported/nirriti.png-53a4281cdd918797aa8f369dd1cab57c.etc2.ctex"]
 
 [params]
 

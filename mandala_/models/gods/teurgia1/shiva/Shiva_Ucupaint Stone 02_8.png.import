@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://b0c75tq67sqwi"
 path.s3tc="res://.godot/imported/Shiva_Ucupaint Stone 02_8.png-96b77f7a247c32eb451b402b285f0fd7.s3tc.ctex"
+path.etc2="res://.godot/imported/Shiva_Ucupaint Stone 02_8.png-96b77f7a247c32eb451b402b285f0fd7.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://models/gods/teurgia1/shiva/Shiva_Ucupaint Stone 02_8.png"
-dest_files=["res://.godot/imported/Shiva_Ucupaint Stone 02_8.png-96b77f7a247c32eb451b402b285f0fd7.s3tc.ctex"]
+dest_files=["res://.godot/imported/Shiva_Ucupaint Stone 02_8.png-96b77f7a247c32eb451b402b285f0fd7.s3tc.ctex", "res://.godot/imported/Shiva_Ucupaint Stone 02_8.png-96b77f7a247c32eb451b402b285f0fd7.etc2.ctex"]
 
 [params]
 

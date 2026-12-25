@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://c8kmfujcus7qr"
 path.s3tc="res://.godot/imported/mask4.png-e7cfa489f6e046f35ad0699cbcca8431.s3tc.ctex"
+path.etc2="res://.godot/imported/mask4.png-e7cfa489f6e046f35ad0699cbcca8431.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://models/gods/datta/others/lotos_materials/textures/mask4.png"
-dest_files=["res://.godot/imported/mask4.png-e7cfa489f6e046f35ad0699cbcca8431.s3tc.ctex"]
+dest_files=["res://.godot/imported/mask4.png-e7cfa489f6e046f35ad0699cbcca8431.s3tc.ctex", "res://.godot/imported/mask4.png-e7cfa489f6e046f35ad0699cbcca8431.etc2.ctex"]
 
 [params]
 

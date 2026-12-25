@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dcncct5ym7w7u"
 path.s3tc="res://.godot/imported/maheshvara_lotosNormalmap.png-89d5538be4c1f1d6b2da928feee7877b.s3tc.ctex"
+path.etc2="res://.godot/imported/maheshvara_lotosNormalmap.png-89d5538be4c1f1d6b2da928feee7877b.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://models/gods/mandala24_3d/maheshvara_lotosNormalmap.png"
-dest_files=["res://.godot/imported/maheshvara_lotosNormalmap.png-89d5538be4c1f1d6b2da928feee7877b.s3tc.ctex"]
+dest_files=["res://.godot/imported/maheshvara_lotosNormalmap.png-89d5538be4c1f1d6b2da928feee7877b.s3tc.ctex", "res://.godot/imported/maheshvara_lotosNormalmap.png-89d5538be4c1f1d6b2da928feee7877b.etc2.ctex"]
 
 [params]
 

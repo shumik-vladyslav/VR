@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dbsnqtt1ge8a"
 path.s3tc="res://.godot/imported/Material.012 Color.png-3f6555d58e2744772071800b45ea68a9.s3tc.ctex"
+path.etc2="res://.godot/imported/Material.012 Color.png-3f6555d58e2744772071800b45ea68a9.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://models/gods/round1/aghora/Material.012 Color.png"
-dest_files=["res://.godot/imported/Material.012 Color.png-3f6555d58e2744772071800b45ea68a9.s3tc.ctex"]
+dest_files=["res://.godot/imported/Material.012 Color.png-3f6555d58e2744772071800b45ea68a9.s3tc.ctex", "res://.godot/imported/Material.012 Color.png-3f6555d58e2744772071800b45ea68a9.etc2.ctex"]
 
 [params]
 

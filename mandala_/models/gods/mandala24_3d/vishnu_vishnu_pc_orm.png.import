@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://covwubunsao6o"
 path.s3tc="res://.godot/imported/vishnu_vishnu_pc_orm.png-75834fb929f5a15506f829fbb2d35dce.s3tc.ctex"
+path.etc2="res://.godot/imported/vishnu_vishnu_pc_orm.png-75834fb929f5a15506f829fbb2d35dce.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://models/gods/mandala24_3d/vishnu_vishnu_pc_orm.png"
-dest_files=["res://.godot/imported/vishnu_vishnu_pc_orm.png-75834fb929f5a15506f829fbb2d35dce.s3tc.ctex"]
+dest_files=["res://.godot/imported/vishnu_vishnu_pc_orm.png-75834fb929f5a15506f829fbb2d35dce.s3tc.ctex", "res://.godot/imported/vishnu_vishnu_pc_orm.png-75834fb929f5a15506f829fbb2d35dce.etc2.ctex"]
 
 [params]
 

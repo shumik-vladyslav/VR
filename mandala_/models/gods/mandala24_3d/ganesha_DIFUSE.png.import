@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cxq0adncikk1r"
 path.bptc="res://.godot/imported/ganesha_DIFUSE.png-b5024d5c45478cf87cd6f656ebc7875b.bptc.ctex"
+path.astc="res://.godot/imported/ganesha_DIFUSE.png-b5024d5c45478cf87cd6f656ebc7875b.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://models/gods/mandala24_3d/ganesha_DIFUSE.png"
-dest_files=["res://.godot/imported/ganesha_DIFUSE.png-b5024d5c45478cf87cd6f656ebc7875b.bptc.ctex"]
+dest_files=["res://.godot/imported/ganesha_DIFUSE.png-b5024d5c45478cf87cd6f656ebc7875b.bptc.ctex", "res://.godot/imported/ganesha_DIFUSE.png-b5024d5c45478cf87cd6f656ebc7875b.astc.ctex"]
 
 [params]
 

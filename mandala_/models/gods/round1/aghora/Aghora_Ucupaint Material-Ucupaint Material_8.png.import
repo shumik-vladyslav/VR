@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://b6vrgjdkhmaur"
 path.bptc="res://.godot/imported/Aghora_Ucupaint Material-Ucupaint Material_8.png-67051ce62eb6f0a490b96c728ced842d.bptc.ctex"
+path.astc="res://.godot/imported/Aghora_Ucupaint Material-Ucupaint Material_8.png-67051ce62eb6f0a490b96c728ced842d.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://models/gods/round1/aghora/Aghora_Ucupaint Material-Ucupaint Material_8.png"
-dest_files=["res://.godot/imported/Aghora_Ucupaint Material-Ucupaint Material_8.png-67051ce62eb6f0a490b96c728ced842d.bptc.ctex"]
+dest_files=["res://.godot/imported/Aghora_Ucupaint Material-Ucupaint Material_8.png-67051ce62eb6f0a490b96c728ced842d.bptc.ctex", "res://.godot/imported/Aghora_Ucupaint Material-Ucupaint Material_8.png-67051ce62eb6f0a490b96c728ced842d.astc.ctex"]
 
 [params]
 

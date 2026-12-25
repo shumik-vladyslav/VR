@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://ci365rnve3oii"
 path.s3tc="res://.godot/imported/sarasvati_difuse.png-43454b9d9f8bd19e0ab8eb35f41cabbb.s3tc.ctex"
+path.etc2="res://.godot/imported/sarasvati_difuse.png-43454b9d9f8bd19e0ab8eb35f41cabbb.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://models/gods/mandala24_3d/sarasvati_difuse.png"
-dest_files=["res://.godot/imported/sarasvati_difuse.png-43454b9d9f8bd19e0ab8eb35f41cabbb.s3tc.ctex"]
+dest_files=["res://.godot/imported/sarasvati_difuse.png-43454b9d9f8bd19e0ab8eb35f41cabbb.s3tc.ctex", "res://.godot/imported/sarasvati_difuse.png-43454b9d9f8bd19e0ab8eb35f41cabbb.etc2.ctex"]
 
 [params]
 

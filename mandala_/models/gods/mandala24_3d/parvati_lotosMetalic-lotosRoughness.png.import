@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bq25cpodtdqds"
 path.s3tc="res://.godot/imported/parvati_lotosMetalic-lotosRoughness.png-5e8f0b75035c1ef267992ea74342f52e.s3tc.ctex"
+path.etc2="res://.godot/imported/parvati_lotosMetalic-lotosRoughness.png-5e8f0b75035c1ef267992ea74342f52e.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://models/gods/mandala24_3d/parvati_lotosMetalic-lotosRoughness.png"
-dest_files=["res://.godot/imported/parvati_lotosMetalic-lotosRoughness.png-5e8f0b75035c1ef267992ea74342f52e.s3tc.ctex"]
+dest_files=["res://.godot/imported/parvati_lotosMetalic-lotosRoughness.png-5e8f0b75035c1ef267992ea74342f52e.s3tc.ctex", "res://.godot/imported/parvati_lotosMetalic-lotosRoughness.png-5e8f0b75035c1ef267992ea74342f52e.etc2.ctex"]
 
 [params]
 

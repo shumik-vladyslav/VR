@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://drgsaj25ene0i"
 path.s3tc="res://.godot/imported/lineage_m2.png-5c2f737881edfebefd6acdad2e668d20.s3tc.ctex"
+path.etc2="res://.godot/imported/lineage_m2.png-5c2f737881edfebefd6acdad2e668d20.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://images/refuge_tree/parts/lineage_m2.png"
-dest_files=["res://.godot/imported/lineage_m2.png-5c2f737881edfebefd6acdad2e668d20.s3tc.ctex"]
+dest_files=["res://.godot/imported/lineage_m2.png-5c2f737881edfebefd6acdad2e668d20.s3tc.ctex", "res://.godot/imported/lineage_m2.png-5c2f737881edfebefd6acdad2e668d20.etc2.ctex"]
 
 [params]
 

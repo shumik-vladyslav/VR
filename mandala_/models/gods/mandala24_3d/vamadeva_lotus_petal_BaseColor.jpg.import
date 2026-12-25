@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cfp5s85mt74py"
 path.s3tc="res://.godot/imported/vamadeva_lotus_petal_BaseColor.jpg-39a0c92b50f33c7766bc403ba8302a2a.s3tc.ctex"
+path.etc2="res://.godot/imported/vamadeva_lotus_petal_BaseColor.jpg-39a0c92b50f33c7766bc403ba8302a2a.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://models/gods/mandala24_3d/vamadeva_lotus_petal_BaseColor.jpg"
-dest_files=["res://.godot/imported/vamadeva_lotus_petal_BaseColor.jpg-39a0c92b50f33c7766bc403ba8302a2a.s3tc.ctex"]
+dest_files=["res://.godot/imported/vamadeva_lotus_petal_BaseColor.jpg-39a0c92b50f33c7766bc403ba8302a2a.s3tc.ctex", "res://.godot/imported/vamadeva_lotus_petal_BaseColor.jpg-39a0c92b50f33c7766bc403ba8302a2a.etc2.ctex"]
 
 [params]
 

@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dphf1chdp02ia"
 path.s3tc="res://.godot/imported/kumara4.png-07172f90658a9254ca273132d8d9e8cf.s3tc.ctex"
+path.etc2="res://.godot/imported/kumara4.png-07172f90658a9254ca273132d8d9e8cf.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://images/refuge_tree/parts/kumara4.png"
-dest_files=["res://.godot/imported/kumara4.png-07172f90658a9254ca273132d8d9e8cf.s3tc.ctex"]
+dest_files=["res://.godot/imported/kumara4.png-07172f90658a9254ca273132d8d9e8cf.s3tc.ctex", "res://.godot/imported/kumara4.png-07172f90658a9254ca273132d8d9e8cf.etc2.ctex"]
 
 [params]
 

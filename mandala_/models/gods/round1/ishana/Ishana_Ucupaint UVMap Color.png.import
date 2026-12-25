@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://ddkwk646wfud1"
 path.bptc="res://.godot/imported/Ishana_Ucupaint UVMap Color.png-ce67a0189d6d28d96291ef8248ffae76.bptc.ctex"
+path.astc="res://.godot/imported/Ishana_Ucupaint UVMap Color.png-ce67a0189d6d28d96291ef8248ffae76.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://models/gods/round1/ishana/Ishana_Ucupaint UVMap Color.png"
-dest_files=["res://.godot/imported/Ishana_Ucupaint UVMap Color.png-ce67a0189d6d28d96291ef8248ffae76.bptc.ctex"]
+dest_files=["res://.godot/imported/Ishana_Ucupaint UVMap Color.png-ce67a0189d6d28d96291ef8248ffae76.bptc.ctex", "res://.godot/imported/Ishana_Ucupaint UVMap Color.png-ce67a0189d6d28d96291ef8248ffae76.astc.ctex"]
 
 [params]
 

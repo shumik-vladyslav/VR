@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://clt8h5j4m8plg"
 path.s3tc="res://.godot/imported/sarasvati_Meshy_AI_Saraswati_Veena_3D_20261220_image-to-3d-texture.png-e544b0041cdda41ccb7e76aae6b8e7f0.s3tc.ctex"
+path.etc2="res://.godot/imported/sarasvati_Meshy_AI_Saraswati_Veena_3D_20261220_image-to-3d-texture.png-e544b0041cdda41ccb7e76aae6b8e7f0.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://models/gods/mandala24_3d/sarasvati_Meshy_AI_Saraswati_Veena_3D_20261220_image-to-3d-texture.png"
-dest_files=["res://.godot/imported/sarasvati_Meshy_AI_Saraswati_Veena_3D_20261220_image-to-3d-texture.png-e544b0041cdda41ccb7e76aae6b8e7f0.s3tc.ctex"]
+dest_files=["res://.godot/imported/sarasvati_Meshy_AI_Saraswati_Veena_3D_20261220_image-to-3d-texture.png-e544b0041cdda41ccb7e76aae6b8e7f0.s3tc.ctex", "res://.godot/imported/sarasvati_Meshy_AI_Saraswati_Veena_3D_20261220_image-to-3d-texture.png-e544b0041cdda41ccb7e76aae6b8e7f0.etc2.ctex"]
 
 [params]
 

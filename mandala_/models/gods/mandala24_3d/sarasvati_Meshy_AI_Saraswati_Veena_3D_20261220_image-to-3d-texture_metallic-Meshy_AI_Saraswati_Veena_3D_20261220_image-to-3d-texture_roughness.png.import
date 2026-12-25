@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://duw5vp7lmwkum"
 path.s3tc="res://.godot/imported/sarasvati_Meshy_AI_Saraswati_Veena_3D_20261220_image-to-3d-texture_metallic-Meshy_AI_Saraswati_Veena_3D_20261220_image-to-3d-texture_roughness.png-bafc3bd0d0c73f0d1fb67fcb9efb0a84.s3tc.ctex"
+path.etc2="res://.godot/imported/sarasvati_Meshy_AI_Saraswati_Veena_3D_20261220_image-to-3d-texture_metallic-Meshy_AI_Saraswati_Veena_3D_20261220_image-to-3d-texture_roughness.png-bafc3bd0d0c73f0d1fb67fcb9efb0a84.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://models/gods/mandala24_3d/sarasvati_Meshy_AI_Saraswati_Veena_3D_20261220_image-to-3d-texture_metallic-Meshy_AI_Saraswati_Veena_3D_20261220_image-to-3d-texture_roughness.png"
-dest_files=["res://.godot/imported/sarasvati_Meshy_AI_Saraswati_Veena_3D_20261220_image-to-3d-texture_metallic-Meshy_AI_Saraswati_Veena_3D_20261220_image-to-3d-texture_roughness.png-bafc3bd0d0c73f0d1fb67fcb9efb0a84.s3tc.ctex"]
+dest_files=["res://.godot/imported/sarasvati_Meshy_AI_Saraswati_Veena_3D_20261220_image-to-3d-texture_metallic-Meshy_AI_Saraswati_Veena_3D_20261220_image-to-3d-texture_roughness.png-bafc3bd0d0c73f0d1fb67fcb9efb0a84.s3tc.ctex", "res://.godot/imported/sarasvati_Meshy_AI_Saraswati_Veena_3D_20261220_image-to-3d-texture_metallic-Meshy_AI_Saraswati_Veena_3D_20261220_image-to-3d-texture_roughness.png-bafc3bd0d0c73f0d1fb67fcb9efb0a84.etc2.ctex"]
 
 [params]
 

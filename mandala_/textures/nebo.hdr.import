@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://b3jv7jeod6lp"
 path.bptc="res://.godot/imported/nebo.hdr-964f756d548ffbfa49069fed99520a72.bptc.ctex"
+path.astc="res://.godot/imported/nebo.hdr-964f756d548ffbfa49069fed99520a72.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://textures/nebo.hdr"
-dest_files=["res://.godot/imported/nebo.hdr-964f756d548ffbfa49069fed99520a72.bptc.ctex"]
+dest_files=["res://.godot/imported/nebo.hdr-964f756d548ffbfa49069fed99520a72.bptc.ctex", "res://.godot/imported/nebo.hdr-964f756d548ffbfa49069fed99520a72.astc.ctex"]
 
 [params]
 

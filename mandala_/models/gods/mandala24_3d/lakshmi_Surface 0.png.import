@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bbx0wuggnehtn"
 path.s3tc="res://.godot/imported/lakshmi_Surface 0.png-e36852d78548027214bce0b7368ba50a.s3tc.ctex"
+path.etc2="res://.godot/imported/lakshmi_Surface 0.png-e36852d78548027214bce0b7368ba50a.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://models/gods/mandala24_3d/lakshmi_Surface 0.png"
-dest_files=["res://.godot/imported/lakshmi_Surface 0.png-e36852d78548027214bce0b7368ba50a.s3tc.ctex"]
+dest_files=["res://.godot/imported/lakshmi_Surface 0.png-e36852d78548027214bce0b7368ba50a.s3tc.ctex", "res://.godot/imported/lakshmi_Surface 0.png-e36852d78548027214bce0b7368ba50a.etc2.ctex"]
 
 [params]
 

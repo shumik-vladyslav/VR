@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://htbgiag40ykd"
 path.s3tc="res://.godot/imported/varuna_gold_n.png-cbd0b977950ab245b40aa6722f5821db.s3tc.ctex"
+path.etc2="res://.godot/imported/varuna_gold_n.png-cbd0b977950ab245b40aa6722f5821db.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://models/gods/mandala24_3d/varuna_gold_n.png"
-dest_files=["res://.godot/imported/varuna_gold_n.png-cbd0b977950ab245b40aa6722f5821db.s3tc.ctex"]
+dest_files=["res://.godot/imported/varuna_gold_n.png-cbd0b977950ab245b40aa6722f5821db.s3tc.ctex", "res://.godot/imported/varuna_gold_n.png-cbd0b977950ab245b40aa6722f5821db.etc2.ctex"]
 
 [params]
 
