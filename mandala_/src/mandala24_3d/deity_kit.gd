@@ -31,6 +31,35 @@ const Transformation := preload("res://src/practice/transformation.gd")
 ## Брахма в зените и Вишну в надире — те же фигуры
 const SAME_AS := {"brahma_zenith": "brahma", "vishnu_nadir": "vishnu"}
 
+## Середина тела — отсюда расходится сияние. В долях роста фигуры: вправо и вперёд от середины модели, вверх от её низа.
+## Середина самой модели не подходит: её сдвигают лебедь, бык, флаг, оружие, а снизу лотос или камень.
+## Нет в списке — берётся BODY_CENTER_DEFAULT; поменялась модель — проверить и её строку
+const BODY_CENTER := {
+	"datta": Vector3(-0.015, 0.65, 0.0),
+	"sadyojata": Vector3(-0.02, 0.64, -0.03),
+	"vamadeva": Vector3(0.0, 0.59, -0.02),
+	"aghora": Vector3(0.0, 0.6, -0.06),
+	"tatpurusha": Vector3(0.0, 0.66, -0.01),
+	"ishana_brahma": Vector3(-0.005, 0.55, -0.12),
+	"brahma": Vector3(-0.02, 0.6, -0.08),
+	"sarasvati": Vector3(-0.01, 0.6, -0.06),
+	"vishnu": Vector3(-0.01, 0.6, -0.02),
+	"lakshmi": Vector3(0.01, 0.6, -0.04),
+	"shiva": Vector3(-0.005, 0.55, -0.12),
+	"parvati": Vector3(0.0, 0.6, -0.04),
+	"maheshvara": Vector3(0.01, 0.6, -0.04),
+	"ganesha": Vector3(-0.01, 0.58, -0.07),
+	"kubera": Vector3(0.0, 0.6, -0.06),
+	"ishana": Vector3(0.03, 0.58, -0.01),
+	"indra": Vector3(-0.04, 0.62, -0.03),
+	"agni": Vector3(0.03, 0.58, 0.0),
+	"dharmaraja": Vector3(-0.115, 0.66, 0.0),
+	"nirriti": Vector3(-0.01, 0.6, -0.03),
+	"varuna": Vector3(0.01, 0.6, -0.04),
+	"vayu": Vector3(-0.05, 0.53, -0.06),
+}
+const BODY_CENTER_DEFAULT := Vector3(0.0, 0.58, 0.0)
+
 ## Золотая статуя вместо цвета (переключается в меню сцены): шейдер берёт текстуры обычного материала
 const GOLD_SHADER := preload("res://src/mandala24_3d/gold_statue.gdshader")
 static var _gold_variants := {}          # варианты шейдера: двусторонний и/или с вырезанием (_gold_shader)
@@ -118,6 +147,10 @@ static func _gold_shader(double_sided: bool, clip: bool) -> Shader:
 		sh.code = code
 		_gold_variants[key] = sh
 	return _gold_variants[key]
+
+## Середина тела божества (BODY_CENTER)
+static func body_center(id: String) -> Vector3:
+	return BODY_CENTER.get(model_id(id), BODY_CENTER_DEFAULT)
 
 static func model_path(id: String) -> String:
 	return KIT_DIR + SAME_AS.get(id, id) + ".glb"

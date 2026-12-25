@@ -111,6 +111,10 @@ var _meshes: Array = []          # у каждой фигуры — её меш�
 var _dense: Array[GeometryInstance3D] = []  # очень плотные меши (см. DENSE_MESH)
 var _labels: Array[Label3D] = []
 var _glows: Array[MeshInstance3D] = []
+## Середина тела каждой фигуры в долях роста (Kit.BODY_CENTER)
+var _centers: Array[Vector3] = []
+## Насколько сияние позади середины тела, в долях роста фигуры — чтобы лучи не ложились на неё саму
+const GLOW_BEHIND := 0.35
 var _flashes: Array[MeshInstance3D] = []
 var _base_pos: Array[Vector3] = []
 var _own_yaw: Array[float] = []  # куда фигура смотрит сама — наружу, в свою сторону света
@@ -358,6 +362,7 @@ func _build_figure(i: int) -> void:
 	g.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(g)
 	_glows.append(g)
+	_centers.append(Kit.BODY_CENTER_DEFAULT if _is_picture[i] else Kit.body_center(id))
 
 	# вспышка появления — перед фигурой, со стороны зрителя
 	var fl := MeshInstance3D.new()
@@ -656,17 +661,21 @@ func _apply(delta := 0.0) -> void:
 		var g := _glows[i]
 		g.visible = f.visible
 		var h: float = DEITIES[i][3]
-		g.position = f.position + Vector3(0, h * 0.55, 0) - Vector3(sin(f.rotation.y), 0, cos(f.rotation.y)) * 0.6
+		# сияние исходит из середины тела, откуда ни смотреть: оно стоит за фигурой на луче взгляда через эту середину
+		# (и увеличено настолько, насколько дальше неё)
+		var mid := f.position + Basis(Vector3.UP, f.rotation.y) * (_centers[i] * h)
+		var view := mid - _pos
+		var dist := maxf(view.length(), 0.01)
+		var behind := h * GLOW_BEHIND
+		g.position = mid + view / dist * behind
+		g.scale = Vector3.ONE * (dist + behind) / dist
 		var breath := 0.85 + 0.15 * sin(_time * 0.18 + float(i) * 2.3)
 		(g.material_override as ShaderMaterial).set_shader_parameter("glow_strength", a * 0.35 * breath)
 		var fl := _flashes[i]
 		fl.visible = flash > 0.002
 		if fl.visible:
-			# центр вспышки — середина фигуры, чуть ближе к зрителю, чтобы фигура её не загораживала
-			var mid := f.position + Vector3(0, h * 0.5, 0)
-			var to_cam := _pos - mid
-			to_cam.y = 0.0
-			fl.position = mid + (to_cam.normalized() * 0.8 if to_cam.length() > 0.01 else Vector3.ZERO)
+			# центр вспышки — середина тела, чуть ближе к зрителю, чтобы фигура её не загораживала
+			fl.position = mid - view / dist * minf(0.8, dist * 0.5)
 			(fl.material_override as ShaderMaterial).set_shader_parameter("intensity", flash * 1.25)
 		var l := _labels[i]
 		l.position = _base_pos[i] + Vector3(0, h + 0.35, 0)
