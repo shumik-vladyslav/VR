@@ -19,6 +19,7 @@ const GOLD := Color(0.96, 0.8, 0.42)
 const TEXT := Color(0.95, 0.93, 0.88)
 const DIM := Color(0.72, 0.71, 0.8)
 
+const VR := preload("res://src/vr/vr.gd")
 const KEYS := [
 	["Мышь", "смотреть вокруг"],
 	["W A S D", "ходить"],
@@ -427,7 +428,7 @@ func _build_help() -> Control:
 	keys.columns = 2
 	keys.add_theme_constant_override("h_separation", 20)
 	keys.add_theme_constant_override("v_separation", 1)
-	for k in KEYS:
+	for k in (VR.help([["Курок", "взять и поднести подношение"], ["A или X", "пауза"]]) if VR.active else KEYS):
 		keys.add_child(_label(k[0], 18, GOLD))
 		keys.add_child(_label(k[1], 18, TEXT))
 	col.add_child(keys)
@@ -444,6 +445,9 @@ func _build_help() -> Control:
 	for row in [["Громкость", _volume], ["Чувствительность мыши", _sensitivity], ["Фон", _build_sky_choice()], ["Качество графики", _build_quality_choice()], ["Полный экран", _fullscreen]]:
 		settings.add_child(_label(row[0], 19, TEXT))
 		var control: Control = row[1]
+		if VR.active and row[0] in ["Чувствительность мыши", "Полный экран"]:
+			settings.get_child(-1).visible = false
+			control.visible = false
 		control.focus_mode = Control.FOCUS_NONE
 		control.size_flags_horizontal = Control.SIZE_EXPAND_FILL if control is HSlider else Control.SIZE_SHRINK_BEGIN
 		control.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -487,7 +491,7 @@ func _to_main_menu() -> void:
 
 func _label(text: String, font_size: int, color: Color) -> Label:
 	var l := Label.new()
-	l.text = text
+	l.text = VR.text(text)
 	l.add_theme_font_size_override("font_size", font_size)
 	l.add_theme_color_override("font_color", color)
 	return l
@@ -499,12 +503,12 @@ func _note(text: String) -> Label:
 	l.add_theme_constant_override("outline_size", 8)
 	l.add_theme_color_override("font_outline_color", Color(0.0, 0.0, 0.0, 0.8))
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	return l
+	return VR.note(l)
 
 ## Без фокуса клавиатуры: Пробел и при открытом меню — пауза, а не нажатие кнопки
 func _button(text: String, on_press: Callable) -> Button:
 	var b := Button.new()
-	b.text = text
+	b.text = VR.text(text)
 	b.focus_mode = Control.FOCUS_NONE
 	b.pressed.connect(on_press)
 	return b

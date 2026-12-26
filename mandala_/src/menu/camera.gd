@@ -10,4 +10,5 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	origin.rotate_y(-delta * speed)
+	if not preload("res://src/vr/vr.gd").active:   # в очках вращение мира укачивает
+		origin.rotate_y(-delta * speed)

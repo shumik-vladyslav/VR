@@ -41,6 +41,11 @@ const POSES := [
 	[Vector3(0, 1.7, 8.5), 0.0, 6.0],
 ]
 
+const VR := preload("res://src/vr/vr.gd")
+const Compat := preload("res://src/graphics/compat.gd")
+## Во сколько раз слабее лампы в простом рендере (compat.gd)
+const COMPAT_LAMPS := 0.42
+
 @export var move_speed := 1.6
 @export var mouse_sensitivity := 0.15
 
@@ -75,6 +80,7 @@ func _ready() -> void:
 	_menu.setup(mouse_sensitivity)
 	_build()
 	_setup_offering()
+	_adapt_for_compat()
 	_offer_frames = OS.get_environment("ALTAR_OFFER").split_floats(",")
 	_go_to((int(OS.get_environment("ALTAR_VIEW")) if OS.has_environment("ALTAR_VIEW") else 1) - 1)
 	# ALTAR_POSE="x,y,z,поворот°,наклон°" — любая точка для кадра
@@ -294,6 +300,18 @@ func _mat(c: Color, metallic: float, roughness: float) -> StandardMaterial3D:
 
 # ---------- свет: при входе алтарь проявляется из темноты, лампы мерцают ----------
 
+func _adapt_for_compat() -> void:
+	if not Compat.is_compat():
+		return
+	Compat.adapt(_env, _key, 1.0, 1.0)
+	var sky := get_node_or_null("/root/SpaceSky")
+	if sky:
+		sky.tune(_env, 6.0, 1.0, 1.0)
+	for i in _lamp_energy.size():
+		_lamp_energy[i] *= COMPAT_LAMPS
+	for l in _offering.find_children("*", "OmniLight3D", true, false):
+		(l as OmniLight3D).light_energy *= COMPAT_LAMPS
+
 func _apply_light() -> void:
 	var a := smoothstep(0.3, 3.5, _time)
 	_env.ambient_light_energy = 0.55 * a
@@ -323,6 +341,8 @@ func _toggle_menu() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if _menu.is_open() or _test_run else Input.MOUSE_MODE_CAPTURED
 
 func _looking() -> bool:
+	if VR.active:
+		return not _menu.is_open()
 	return not _test_run and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED and not _menu.is_open()
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -332,7 +352,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if _menu.is_open():
 		return
-	if event is InputEventMouseButton and event.pressed and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED and not _test_run:
+	if event is InputEventMouseButton and event.pressed and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED and not _test_run and not VR.active:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 		return
 	# ЛКМ — взять со стола рядом / поднести
@@ -370,6 +390,9 @@ func _move(delta: float) -> void:
 	var tilt := 0.0
 	if Input.is_physical_key_pressed(KEY_UP): tilt += 1.0
 	if Input.is_physical_key_pressed(KEY_DOWN): tilt -= 1.0
+	if VR.active:
+		_yaw += VR.take_turn()
+		_pitch = 0.0
 	_yaw += deg_to_rad(turn * 70.0 * delta)
 	_pitch = clampf(_pitch + deg_to_rad(tilt * 50.0 * delta), deg_to_rad(-85), deg_to_rad(85))
 	var dir := Vector3.ZERO
@@ -380,7 +403,9 @@ func _move(delta: float) -> void:
 	var up := 0.0
 	if Input.is_physical_key_pressed(KEY_E): up += 1.0
 	if Input.is_physical_key_pressed(KEY_Q): up -= 1.0
-	var speed := move_speed * (3.0 if Input.is_physical_key_pressed(KEY_SHIFT) else 1.0)
+	up += VR.lift()
+	var speed := move_speed * (3.0 if Input.is_physical_key_pressed(KEY_SHIFT) or VR.running() else 1.0)
+	_pos += VR.walk() * speed * delta
 	if dir != Vector3.ZERO:
 		_pos += Basis(Vector3.UP, _yaw) * dir.normalized() * speed * delta
 	# не проходить сквозь стол и створки, не сходить с круглой площадки (центр 0,0,3.5, радиус 7)

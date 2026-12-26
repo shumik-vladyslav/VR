@@ -121,17 +121,31 @@ func _place_temple(we: WorldEnvironment) -> void:
 	temple.transform = Transform3D(Basis(Vector3.UP, deg_to_rad(place["yaw"])).scaled(Vector3.ONE * float(place["scale"])), place["at"])
 	we.add_child(temple)
 
+## Поправка сцены для простого рендера: исходная туманность там проваливается в чёрное, а остальные фоны выбеливаются
+func tune(env: Environment, nebula_gain: float, space_gain: float, day_gain: float) -> void:
+	if env.has_meta("space_sky_orig"):
+		env.set_meta("nebula_gain", nebula_gain)
+		env.set_meta("space_gain", space_gain)
+		env.set_meta("day_gain", day_gain)
+		_apply(env)
+
 func _apply(env: Environment) -> void:
 	var orig: PanoramaSkyMaterial = env.get_meta("space_sky_orig")
 	var p: Dictionary = PRESETS[current]
 	if p["texture"] == "":
 		env.sky.sky_material = orig
+		if env.has_meta("nebula_gain"):
+			var bright := orig.duplicate() as PanoramaSkyMaterial
+			bright.energy_multiplier *= float(env.get_meta("nebula_gain"))
+			env.sky.sky_material = bright
 		return
 	var m := PanoramaSkyMaterial.new()
 	m.panorama = load(p["texture"])
 	m.filter = orig.filter
 	if p.get("fixed", false):
 		m.energy_multiplier = float(p["gain"]) / maxf(env.background_energy_multiplier, 0.01)
+		if not p.has("temple"):
+			m.energy_multiplier *= float(env.get_meta("day_gain", 1.0))
 	else:
-		m.energy_multiplier = orig.energy_multiplier * float(p["gain"])
+		m.energy_multiplier = orig.energy_multiplier * float(p["gain"]) * float(env.get_meta("space_gain", 1.0))
 	env.sky.sky_material = m

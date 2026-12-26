@@ -97,6 +97,8 @@ const LOAD_AFTER_FRAMES := 3
 const MAX_STEP := 1.0 / 30.0
 ## меш плотнее этого (треугольников) упрощается вдали раньше — насколько, решает качество графики
 const DENSE_MESH := 40000
+const VR := preload("res://src/vr/vr.gd")
+const Compat := preload("res://src/graphics/compat.gd")
 const PARTS_DIR := "res://images/mandala24/parts/"
 ## как быстро фигура поворачивается к идущему (доля за секунду)
 const TURN_SPEED := 1.5
@@ -162,6 +164,7 @@ var _prof_last := 0
 
 func _ready() -> void:
 	_floor.scale = Vector3(FLOOR_SCALE, 1.0, FLOOR_SCALE)
+	Compat.adapt(($WorldEnvironment as WorldEnvironment).environment, $Sun, 1.08, 0.72)
 	_setup_menu()
 	var quality := get_node_or_null("/root/GraphicsQuality")
 	if quality != null:
@@ -457,6 +460,8 @@ func _setup_menu() -> void:
 		_open_menu.call_deferred()
 
 func _looking() -> bool:
+	if VR.active:
+		return not _menu.is_open()
 	return not _test_run and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED and not _menu.is_open()
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -470,7 +475,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if _menu.is_open():
 		return
 	# меню закрыли его кнопкой — щелчок в окне снова захватывает мышь
-	if event is InputEventMouseButton and event.pressed and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED and not _test_run:
+	if event is InputEventMouseButton and event.pressed and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED and not _test_run and not VR.active:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 		return
 	if event is InputEventMouseMotion and _looking():
@@ -518,7 +523,8 @@ func _process(delta: float) -> void:
 		if _frames == LOAD_AFTER_FRAMES:
 			# первые кадры 3D рисуется за заставкой (собираются шейдеры пола, неба и эффектов), а пока грузятся модели —
 			# не рисуется: за непрозрачной заставкой он незачем, а без него кадры заставки лёгкие и ровные
-			get_viewport().disable_3d = true
+			# в очках 3D рисуется всегда: на нём держится и сама заставка
+			get_viewport().disable_3d = not VR.active
 			for p in _pending:
 				ResourceLoader.load_threaded_request(p)
 		elif _frames > LOAD_AFTER_FRAMES:
@@ -586,6 +592,9 @@ func _move(delta: float) -> void:
 	var tilt := 0.0
 	if Input.is_physical_key_pressed(KEY_UP): tilt += 1.0
 	if Input.is_physical_key_pressed(KEY_DOWN): tilt -= 1.0
+	if VR.active:
+		_yaw += VR.take_turn()
+		_pitch = 0.0
 	_yaw += deg_to_rad(turn * 70.0 * delta)
 	_pitch = clampf(_pitch + deg_to_rad(tilt * 50.0 * delta), deg_to_rad(-85), deg_to_rad(85))
 	var dir := Vector3.ZERO
@@ -596,9 +605,12 @@ func _move(delta: float) -> void:
 	var up := 0.0
 	if Input.is_physical_key_pressed(KEY_E): up += 1.0
 	if Input.is_physical_key_pressed(KEY_Q): up -= 1.0
-	var speed := move_speed * (3.0 if Input.is_physical_key_pressed(KEY_SHIFT) else 1.0)
+	if VR.lift() != 0.0:
+		up += VR.lift()
+	var speed := move_speed * (3.0 if Input.is_physical_key_pressed(KEY_SHIFT) or VR.running() else 1.0)
 	if _flying:
 		speed *= FLY_SPEED
+	_pos += VR.walk(_flying) * speed * delta
 	if dir != Vector3.ZERO:
 		# в полёте — туда, куда смотришь (и вверх/вниз), пешком — только по земле
 		var b := Basis.from_euler(Vector3(_pitch, _yaw, 0.0)) if _flying else Basis(Vector3.UP, _yaw)

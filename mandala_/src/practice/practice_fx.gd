@@ -5,6 +5,7 @@ extends Node3D
 
 const OM_EMBLEM_SHADER := preload("res://src/practice/om_emblem.gdshader")
 const AURA_SHADER := preload("res://src/practice/aura.gdshader")
+const VR := preload("res://src/vr/vr.gd")
 const VEIL_SHADER := preload("res://src/practice/light_veil.gdshader")
 const BEAM_SHADER := preload("res://src/practice/light_beam.gdshader")
 const PANEL_SHADER := preload("res://src/practice/text_panel.gdshader")
@@ -400,6 +401,8 @@ func commit() -> void:
 	var white := maxf(maxf(whiteout, carry_white), 0.3 * touch)
 	veil.set_shader_parameter("whiteout", white)
 	_veil.visible = veil_alpha * veil_fill > 0.002 or white > 0.002
+	if VR.active and _veil.visible:   # в очках голова поворачивается отдельно от камеры сцены
+		_veil.global_transform = VR.head_transform() * Transform3D(Basis.from_scale(Vector3.ONE * 2.0), Vector3(0, 0, -0.35))
 
 	if tree:
 		tree.reveal = tree_reveal

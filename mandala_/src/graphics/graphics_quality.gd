@@ -48,6 +48,9 @@ func set_current(index: int) -> void:
 
 func _apply() -> void:
 	var root := get_tree().root
+	if preload("res://src/vr/vr.gd").active or OS.has_feature("android"):   # разрешением очков управляет vr.gd
+		root.scaling_3d_scale = 1.0
+		return
 	var limit := float(PRESETS[current]["max_height"])
 	var scale := minf(1.0, limit / maxf(root.size.y, 1.0)) if limit > 0.0 else 1.0
 	# FSR есть только у Forward+ (у «Теургии 1» для слабых компьютеров рендер Compatibility)

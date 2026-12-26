@@ -7,6 +7,7 @@ extends Node3D
 ## и возвращаются на свой стол).
 ## В VR то же самое будет через контроллер: взять со стола, бросить.
 
+const VR := preload("res://src/vr/vr.gd")
 const PETAL_SHADER := preload("res://src/practice/petal.gdshader")
 const TABLE_GOLD_SHADER := preload("res://src/practice/table_gold.gdshader")
 const AURA_SHADER := preload("res://src/practice/aura.gdshader")
@@ -320,7 +321,7 @@ func interact() -> void:
 		_hand_item = PujaItems.make_fruit_tray(_rng, _vessel_gold, 0.1, 0.34, 110)
 		_hand_item.rotation.x = 0.5
 		_hand.add_child(_hand_item)
-		_hand_hint.text = "ЛКМ — поднести плоды"
+		_hand_hint.text = VR.text("ЛКМ — поднести плоды")
 		return
 	if st.kind in CIRCLE_KINDS:
 		st.busy = true
@@ -328,13 +329,13 @@ func interact() -> void:
 		_hand_item = st.item
 		_hand_item.reparent(_hand, false)
 		_hand_item.transform = Transform3D(Basis().scaled(Vector3.ONE * HAND_SCALE[st.kind]), Vector3(0.0, -0.08, -0.05))
-		_hand_hint.text = {Kind.LAMP: "ЛКМ — поднести огонь", Kind.INCENSE: "ЛКМ — поднести благовония",
-			Kind.WATER: "ЛКМ — поднести воду"}[st.kind]
+		_hand_hint.text = VR.text({Kind.LAMP: "ЛКМ — поднести огонь", Kind.INCENSE: "ЛКМ — поднести благовония",
+			Kind.WATER: "ЛКМ — поднести воду"}[st.kind])
 		return
 	_vessel.visible = true
 	if st.kind == Kind.PETALS:
 		_vessel_petals.visible = true
-		_hand_hint.text = "ЛКМ — поднести лепестки"
+		_hand_hint.text = VR.text("ЛКМ — поднести лепестки")
 	else:
 		# 20 цветков в сосуде букетом: один в центре, 6 вокруг повыше, 13 по краю наклонены наружу
 		for i in FLOWERS_TAKEN:
@@ -348,7 +349,7 @@ func interact() -> void:
 			f.basis = Basis(Vector3(sin(a), 0.0, -cos(a)), tilt) * Basis(Vector3.UP, _rng.randf() * TAU).scaled(Vector3.ONE * s)
 			_vessel.add_child(f)
 			_hand_flowers.append(f)
-		_hand_hint.text = "ЛКМ — поднести цветы"
+		_hand_hint.text = VR.text("ЛКМ — поднести цветы")
 
 ## Насколько сдвинуть лотос практикующего, чтобы он не проходил сквозь столы. seat — ось лотоса на высоте глаз
 func seat_push(seat: Vector3) -> Vector3:
@@ -554,6 +555,8 @@ func _process(delta: float) -> void:
 			hint.outline_modulate.a = hint.modulate.a * 0.6
 			hint.visible = hint.modulate.a > 0.01
 		_hand_hint.visible = _holding >= 0
+	if VR.active:   # сосуд — в правой руке
+		_hand.global_transform = VR.hand_transform() * Transform3D(Basis.IDENTITY, Vector3(0.0, 0.07, -0.05))
 
 	for i in range(_flying.size() - 1, -1, -1):
 		var f := _flying[i]
@@ -880,7 +883,7 @@ func _lathe(parent: Node3D, profile: Array, mat: Material, segments: int) -> voi
 
 func _label(text: String, font_size: int) -> Label3D:
 	var l := Label3D.new()
-	l.text = text
+	l.text = VR.text(text)
 	l.font_size = font_size
 	l.pixel_size = 0.0011
 	l.outline_size = 10

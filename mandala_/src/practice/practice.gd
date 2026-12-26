@@ -45,6 +45,8 @@ const COMPAT_TONE: Array[Vector2] = [Vector2(0, 45), Vector2(40, 100), Vector2(1
 const COMPAT_SKY_ENERGY := 0.9
 const COMPAT_SATURATION := 1.1
 const COMPAT_KEY_LIGHT := 0.1
+const COMPAT_SPACE_SKY := 0.2
+const COMPAT_DAY_SKY := 0.62
 
 @export var autostart := true
 @export var start_delay := 2.0
@@ -82,6 +84,7 @@ var _fx
 var _player: AudioStreamPlayer
 var _stage
 ## Этапы выбранной версии практики (VERSIONS)
+const VR := preload("res://src/vr/vr.gd")
 var _stages: Array = VERSIONS[1]
 var _version := 1
 var _stage_index := -1
@@ -328,6 +331,8 @@ func _unhandled_input(event: InputEvent) -> void:
 
 ## Мышь захвачена и меню закрыто — можно ходить и смотреть (в тестовых запусках с PRACTICE_T — нет)
 func _looking() -> bool:
+	if VR.active:
+		return not _menu.is_open()
 	return not _test_run and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED and not _menu.is_open()
 
 ## Пока меню открыто, практика стоит
@@ -354,6 +359,9 @@ func _pick_stage(index: int) -> void:
 	_start_stage(index, 0.0)
 
 func _move(delta: float) -> void:
+	if VR.active:
+		_yaw += VR.take_turn()
+		_pitch = 0.0
 	if _looking():
 		var dir := Vector3.ZERO
 		if Input.is_physical_key_pressed(KEY_W): dir.z -= 1.0
@@ -363,7 +371,9 @@ func _move(delta: float) -> void:
 		var up := 0.0
 		if Input.is_physical_key_pressed(KEY_E): up += 1.0
 		if Input.is_physical_key_pressed(KEY_Q): up -= 1.0
-		var speed := move_speed * (2.5 if Input.is_physical_key_pressed(KEY_SHIFT) else 1.0)
+		up += VR.lift()
+		var speed := move_speed * (2.5 if Input.is_physical_key_pressed(KEY_SHIFT) or VR.running() else 1.0)
+		_pos += VR.walk() * speed * delta
 		if dir != Vector3.ZERO:
 			_pos += Basis(Vector3.UP, _yaw) * dir.normalized() * speed * delta
 		_pos.y = clampf(_pos.y + up * speed * delta, min_height, max_height)
@@ -514,6 +524,9 @@ func _adapt_for_compatibility(scene: Node) -> void:
 			env.adjustment_enabled = true
 			env.adjustment_saturation = COMPAT_SATURATION
 			env.adjustment_color_correction = _compat_tone_curve()
+			var sky := get_node_or_null("/root/SpaceSky")
+			if sky:
+				sky.tune(env, 1.0, COMPAT_SPACE_SKY, COMPAT_DAY_SKY)
 	var key := scene.get_node_or_null("Environment/KeyLight") as Light3D
 	if key:
 		key.light_energy *= COMPAT_KEY_LIGHT

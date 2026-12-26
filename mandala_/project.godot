@@ -24,6 +24,7 @@ SettingsManager="*res://src/SettingsManager.cs"
 AudioManager="*res://src/AudioPlayer.tscn"
 SpaceSky="*res://src/sky/space_sky.gd"
 GraphicsQuality="*res://src/graphics/graphics_quality.gd"
+VRMode="*res://src/vr/vr.gd"
 
 [display]
 
@@ -88,3 +89,13 @@ environment/ssil/quality=3
 environment/screen_space_reflection/roughness_quality=2
 anti_aliasing/quality/msaa_3d=1
 renderer/rendering_method.teurgia1="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+
+[xr]
+
+openxr/enabled.android=true
+openxr/startup_alert=false
+openxr/reference_space=1
+openxr/foveation_level=2
+openxr/foveation_dynamic=true
+shaders/enabled.android=true
