@@ -1,0 +1,39 @@
+[remap]
+
+importer="texture"
+type="CompressedTexture2D"
+uid="uid://bvv4yb13vagkd"
+path.s3tc="res://.godot/imported/varuna_strand_MetallicRoughness.jpg-7456b1b3d0d459849e8df6e948a1598a.s3tc.ctex"
+path.etc2="res://.godot/imported/varuna_strand_MetallicRoughness.jpg-7456b1b3d0d459849e8df6e948a1598a.etc2.ctex"
+metadata={
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
+}
+generator_parameters={
+"md5": "0cb5cdf863f9317f0d0e7c31aab539ca"
+}
+
+[deps]
+
+source_file="res://models/gods/mandala24_3d/varuna_strand_MetallicRoughness.jpg"
+dest_files=["res://.godot/imported/varuna_strand_MetallicRoughness.jpg-7456b1b3d0d459849e8df6e948a1598a.s3tc.ctex", "res://.godot/imported/varuna_strand_MetallicRoughness.jpg-7456b1b3d0d459849e8df6e948a1598a.etc2.ctex"]
+
+[params]
+
+compress/mode=2
+compress/high_quality=false
+compress/lossy_quality=0.7
+compress/hdr_compression=1
+compress/normal_map=2
+compress/channel_pack=0
+mipmaps/generate=true
+mipmaps/limit=-1
+roughness/mode=0
+roughness/src_normal=""
+process/fix_alpha_border=true
+process/premult_alpha=false
+process/normal_map_invert_y=false
+process/hdr_as_srgb=false
+process/hdr_clamp_exposure=false
+process/size_limit=0
+detect_3d/compress_to=0

@@ -1,0 +1,39 @@
+[remap]
+
+importer="texture"
+type="CompressedTexture2D"
+uid="uid://cqyfh5cgega64"
+path.s3tc="res://.godot/imported/nirriti_shield_MetallicRoughness.jpg-6330e69d9084204ed2472581a95f5b71.s3tc.ctex"
+path.etc2="res://.godot/imported/nirriti_shield_MetallicRoughness.jpg-6330e69d9084204ed2472581a95f5b71.etc2.ctex"
+metadata={
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
+}
+generator_parameters={
+"md5": "8cd67b658a53813c1a075dc56f3b6b76"
+}
+
+[deps]
+
+source_file="res://models/gods/mandala24_3d/nirriti_shield_MetallicRoughness.jpg"
+dest_files=["res://.godot/imported/nirriti_shield_MetallicRoughness.jpg-6330e69d9084204ed2472581a95f5b71.s3tc.ctex", "res://.godot/imported/nirriti_shield_MetallicRoughness.jpg-6330e69d9084204ed2472581a95f5b71.etc2.ctex"]
+
+[params]
+
+compress/mode=2
+compress/high_quality=false
+compress/lossy_quality=0.7
+compress/hdr_compression=1
+compress/normal_map=2
+compress/channel_pack=0
+mipmaps/generate=true
+mipmaps/limit=-1
+roughness/mode=0
+roughness/src_normal=""
+process/fix_alpha_border=true
+process/premult_alpha=false
+process/normal_map_invert_y=false
+process/hdr_as_srgb=false
+process/hdr_clamp_exposure=false
+process/size_limit=0
+detect_3d/compress_to=0

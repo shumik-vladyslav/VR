@@ -1,0 +1,39 @@
+[remap]
+
+importer="texture"
+type="CompressedTexture2D"
+uid="uid://dafb7th7wnv06"
+path.s3tc="res://.godot/imported/varuna_hands_Normal.jpg-62062fa37e3ad7ebbba6d3f3e3c47aae.s3tc.ctex"
+path.etc2="res://.godot/imported/varuna_hands_Normal.jpg-62062fa37e3ad7ebbba6d3f3e3c47aae.etc2.ctex"
+metadata={
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
+}
+generator_parameters={
+"md5": "39dcf35752ecc7f6dd581a33dfb1b4dc"
+}
+
+[deps]
+
+source_file="res://models/gods/mandala24_3d/varuna_hands_Normal.jpg"
+dest_files=["res://.godot/imported/varuna_hands_Normal.jpg-62062fa37e3ad7ebbba6d3f3e3c47aae.s3tc.ctex", "res://.godot/imported/varuna_hands_Normal.jpg-62062fa37e3ad7ebbba6d3f3e3c47aae.etc2.ctex"]
+
+[params]
+
+compress/mode=2
+compress/high_quality=false
+compress/lossy_quality=0.7
+compress/hdr_compression=1
+compress/normal_map=1
+compress/channel_pack=0
+mipmaps/generate=true
+mipmaps/limit=-1
+roughness/mode=0
+roughness/src_normal=""
+process/fix_alpha_border=true
+process/premult_alpha=false
+process/normal_map_invert_y=false
+process/hdr_as_srgb=false
+process/hdr_clamp_exposure=false
+process/size_limit=0
+detect_3d/compress_to=0

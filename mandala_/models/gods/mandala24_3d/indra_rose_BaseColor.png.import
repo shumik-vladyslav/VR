@@ -1,0 +1,39 @@
+[remap]
+
+importer="texture"
+type="CompressedTexture2D"
+uid="uid://xxfag38k5lp4"
+path.s3tc="res://.godot/imported/indra_rose_BaseColor.png-88f22f01a11b629b5ac1a52aea52c67d.s3tc.ctex"
+path.etc2="res://.godot/imported/indra_rose_BaseColor.png-88f22f01a11b629b5ac1a52aea52c67d.etc2.ctex"
+metadata={
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
+}
+generator_parameters={
+"md5": "64df144d8ed5e6b17fb93ab9aff80d7f"
+}
+
+[deps]
+
+source_file="res://models/gods/mandala24_3d/indra_rose_BaseColor.png"
+dest_files=["res://.godot/imported/indra_rose_BaseColor.png-88f22f01a11b629b5ac1a52aea52c67d.s3tc.ctex", "res://.godot/imported/indra_rose_BaseColor.png-88f22f01a11b629b5ac1a52aea52c67d.etc2.ctex"]
+
+[params]
+
+compress/mode=2
+compress/high_quality=false
+compress/lossy_quality=0.7
+compress/hdr_compression=1
+compress/normal_map=2
+compress/channel_pack=0
+mipmaps/generate=true
+mipmaps/limit=-1
+roughness/mode=0
+roughness/src_normal=""
+process/fix_alpha_border=true
+process/premult_alpha=false
+process/normal_map_invert_y=false
+process/hdr_as_srgb=false
+process/hdr_clamp_exposure=false
+process/size_limit=0
+detect_3d/compress_to=0
