@@ -80,6 +80,7 @@ ui_down={
 [rendering]
 
 textures/canvas_textures/default_texture_filter=2
+renderer/rendering_method.mobile="gl_compatibility"
 textures/vram_compression/import_etc2_astc=true
 lights_and_shadows/directional_shadow/soft_shadow_filter_quality=4
 lights_and_shadows/positional_shadow/soft_shadow_filter_quality=4
@@ -89,13 +90,12 @@ environment/ssil/quality=3
 environment/screen_space_reflection/roughness_quality=2
 anti_aliasing/quality/msaa_3d=1
 renderer/rendering_method.teurgia1="gl_compatibility"
-renderer/rendering_method.mobile="gl_compatibility"
 
 [xr]
 
-openxr/enabled.android=true
-openxr/startup_alert=false
 openxr/reference_space=1
 openxr/foveation_level=2
 openxr/foveation_dynamic=true
+openxr/startup_alert=false
+openxr/enabled.android=true
 shaders/enabled.android=true

@@ -1,0 +1,39 @@
+[remap]
+
+importer="texture"
+type="CompressedTexture2D"
+uid="uid://b2kig0l8c1j2y"
+path.s3tc="res://.godot/imported/shiva_hair_under_MetallicRoughness.jpg-b365963dcca07e3bfb43a0d8ce1f76b3.s3tc.ctex"
+path.etc2="res://.godot/imported/shiva_hair_under_MetallicRoughness.jpg-b365963dcca07e3bfb43a0d8ce1f76b3.etc2.ctex"
+metadata={
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
+}
+generator_parameters={
+"md5": "a29fa7a8daaf96a620fdfe0c792e62d3"
+}
+
+[deps]
+
+source_file="res://models/gods/mandala24_3d/shiva_hair_under_MetallicRoughness.jpg"
+dest_files=["res://.godot/imported/shiva_hair_under_MetallicRoughness.jpg-b365963dcca07e3bfb43a0d8ce1f76b3.s3tc.ctex", "res://.godot/imported/shiva_hair_under_MetallicRoughness.jpg-b365963dcca07e3bfb43a0d8ce1f76b3.etc2.ctex"]
+
+[params]
+
+compress/mode=2
+compress/high_quality=false
+compress/lossy_quality=0.7
+compress/hdr_compression=1
+compress/normal_map=2
+compress/channel_pack=0
+mipmaps/generate=true
+mipmaps/limit=-1
+roughness/mode=0
+roughness/src_normal=""
+process/fix_alpha_border=true
+process/premult_alpha=false
+process/normal_map_invert_y=false
+process/hdr_as_srgb=false
+process/hdr_clamp_exposure=false
+process/size_limit=0
+detect_3d/compress_to=0

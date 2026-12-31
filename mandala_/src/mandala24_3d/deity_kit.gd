@@ -16,13 +16,11 @@ const DATTA_PARTS := [
 	"res://models/gods/teurgia1/others/lotos.tscn",
 	"res://models/gods/teurgia1/others/tilaki.tscn",
 ]
-## Шива и его формы — готовые модели (Шива из «Теургии 1», пять Брахм из «Мандалы 5»)
+## Формы Шивы — готовые модели из «Мандалы 5» (Шива и Татпуруша — новые, лежат в KIT_DIR)
 const READY := {
-	"shiva": "res://models/gods/teurgia1/shiva/Shiva.tscn",
 	"sadyojata": "res://models/gods/round1/sadjodjata/Sadjodzata.glb",
 	"vamadeva": "res://models/gods/round1/vamadeva/Vamadeva.glb",
 	"aghora": "res://models/gods/round1/aghora/Aghora.glb",
-	"tatpurusha": "res://models/gods/round1/tatpurusha/Tatpurusha.glb",
 	"ishana_brahma": "res://models/gods/round1/ishana/Ishana.glb",
 }
 ## Основа для остальных божеств — божество медитации из «Теургии 1» (этап 6, src/practice/transformation.gd):
@@ -39,15 +37,15 @@ const BODY_CENTER := {
 	"sadyojata": Vector3(-0.02, 0.64, -0.03),
 	"vamadeva": Vector3(0.0, 0.59, -0.02),
 	"aghora": Vector3(0.0, 0.6, -0.06),
-	"tatpurusha": Vector3(0.0, 0.66, -0.01),
+	"tatpurusha": Vector3(0.0, 0.57, -0.09),
 	"ishana_brahma": Vector3(-0.005, 0.55, -0.12),
 	"brahma": Vector3(-0.02, 0.6, -0.08),
 	"sarasvati": Vector3(-0.01, 0.6, -0.06),
 	"vishnu": Vector3(-0.01, 0.6, -0.02),
 	"lakshmi": Vector3(0.0, 0.56, -0.09),
-	"shiva": Vector3(-0.005, 0.55, -0.12),
+	"shiva": Vector3(-0.01, 0.56, -0.035),
 	"parvati": Vector3(0.01, 0.56, -0.11),
-	"maheshvara": Vector3(0.01, 0.6, -0.04),
+	"maheshvara": Vector3(0.0, 0.57, -0.035),
 	"ganesha": Vector3(-0.01, 0.58, -0.07),
 	"kubera": Vector3(0.0, 0.6, -0.06),
 	"ishana": Vector3(0.03, 0.58, -0.01),

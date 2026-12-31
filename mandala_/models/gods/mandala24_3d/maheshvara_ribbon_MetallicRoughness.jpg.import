@@ -1,0 +1,39 @@
+[remap]
+
+importer="texture"
+type="CompressedTexture2D"
+uid="uid://cjculyilr6o5h"
+path.s3tc="res://.godot/imported/maheshvara_ribbon_MetallicRoughness.jpg-9887f3b5ae4af118d77715538982b19f.s3tc.ctex"
+path.etc2="res://.godot/imported/maheshvara_ribbon_MetallicRoughness.jpg-9887f3b5ae4af118d77715538982b19f.etc2.ctex"
+metadata={
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
+}
+generator_parameters={
+"md5": "d2df5eb6a2548f4a5f6b2187639baaa8"
+}
+
+[deps]
+
+source_file="res://models/gods/mandala24_3d/maheshvara_ribbon_MetallicRoughness.jpg"
+dest_files=["res://.godot/imported/maheshvara_ribbon_MetallicRoughness.jpg-9887f3b5ae4af118d77715538982b19f.s3tc.ctex", "res://.godot/imported/maheshvara_ribbon_MetallicRoughness.jpg-9887f3b5ae4af118d77715538982b19f.etc2.ctex"]
+
+[params]
+
+compress/mode=2
+compress/high_quality=false
+compress/lossy_quality=0.7
+compress/hdr_compression=1
+compress/normal_map=2
+compress/channel_pack=0
+mipmaps/generate=true
+mipmaps/limit=-1
+roughness/mode=0
+roughness/src_normal=""
+process/fix_alpha_border=true
+process/premult_alpha=false
+process/normal_map_invert_y=false
+process/hdr_as_srgb=false
+process/hdr_clamp_exposure=false
+process/size_limit=0
+detect_3d/compress_to=0
